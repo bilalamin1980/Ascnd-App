@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ASCND — Unlock Your Potential</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0A0A0A;--s1:#111111;--s2:#1A1A1A;--s3:#222222;--s4:#2A2A2A;
+  --rose:#DDDDDD;--rose2:#EEEEEE;--amber:#D4A843;--violet:#BBBBBB;--violet2:#CCCCCC;
+  --cyan:#22D3EE;--green:#2DBD8A;--gold:#C49A0A;--blue:#3B82F6;--red:#EF4444;
+  --text:#F5F5F5;--muted:#888888;--border:#ffffff0a;--border2:#ffffff18;
+  --grad:linear-gradient(135deg,#FFFFFF,#A0A0A0);
+  --grad-gold:linear-gradient(135deg,#F5F5F5,#AAAAAA);
+  --grad-warm:linear-gradient(135deg,#F5F5F5,#AAAAAA);
+}
+html,body{background:var(--bg);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-overflow-scrolling:touch}
+html{-webkit-text-size-adjust:100%}
+.app{width:100%;max-width:430px;margin:0 auto;height:100vh;height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:#ffffff12;border-radius:2px}
+input,button,select,textarea{font-size:16px}
+img,video,canvas{max-width:100%}
+
+/* HEADER */
+.hdr{padding:14px 18px 0;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:10}
+.logo{font-family:'Clash Display',sans-serif;font-weight:700;font-size:22px;letter-spacing:-1px;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer}
+.hdr-pills{display:flex;gap:6px;align-items:center}
+.xp-pill{background:var(--s2);border:1px solid var(--border2);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;color:#CCCCCC;display:flex;align-items:center;gap:4px;cursor:pointer}
+.streak-pill{background:var(--s2);border:1px solid var(--border2);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--amber);display:flex;align-items:center;gap:4px}
+.level-badge{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;cursor:pointer;flex-shrink:0}
+
+/* XP BAR */
+.xp-bar-wrap{padding:7px 18px 0;flex-shrink:0}
+.xp-bar-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.xp-bar-label{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+.xp-bar-track{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;flex:1;margin:0 10px}
+.xp-bar-fill{height:100%;background:linear-gradient(135deg,#FFFFFF,#888888);border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+
+/* TRIAL BANNER */
+.trial-banner{background:linear-gradient(135deg,#F59E0B18,#DDDDDD18);border:1px solid #333333;border-radius:12px;padding:9px 14px;display:none;align-items:center;justify-content:space-between;margin:7px 18px 0;cursor:pointer}
+.trial-banner.show{display:flex}
+.trial-banner-left{display:flex;align-items:center;gap:8px}
+.trial-banner-text{font-size:11px;font-weight:600;color:#CCCCCC}
+.trial-banner-sub{font-size:10px;color:var(--muted);margin-top:1px}
+.trial-banner-btn{background:linear-gradient(135deg,#2a0010,#6a0030);border:1px solid #80002055;border-radius:8px;padding:5px 10px;font-size:10px;font-weight:700;color:#fff;cursor:pointer;white-space:nowrap;font-family:'Cabinet Grotesk',sans-serif}
+
+/* TABS */
+.tabs{display:flex;padding:10px 18px 0;gap:2px;flex-shrink:0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:7px 9px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.3px;color:var(--muted);cursor:pointer;border-radius:10px;transition:all .2s;white-space:nowrap}
+.tab.active{color:#FFFFFF;background:#222222}
+
+/* SCREENS */
+.screens{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.screen{display:none;padding:13px 18px 6px}
+.screen.active{display:block}
+
+/* SHARED COMPONENTS */
+.sec-title{font-family:'Clash Display',sans-serif;font-size:15px;font-weight:600;letter-spacing:-.3px;margin-bottom:10px}
+.card-base{background:var(--s1);border:1px solid var(--border2);border-radius:18px;padding:16px}
+.btn-grad{border:none;border-radius:14px;background:var(--grad);color:#fff;font-family:'Clash Display',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:7px}
+.btn-grad:hover{transform:translateY(-1px);box-shadow:0 6px 24px #DDDDDD40}
+.btn-grad:active{transform:scale(.98)}
+.btn-grad:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-outline{border:1px solid var(--border2);border-radius:12px;background:var(--s2);color:var(--text);font-family:'Cabinet Grotesk',sans-serif;font-weight:600;cursor:pointer;transition:all .2s;padding:10px 16px;font-size:13px}
+.btn-outline:hover{background:var(--s3)}
+.pill-badge{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 9px;font-size:10px;font-weight:700;letter-spacing:.5px}
+.grad-text{background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.gold-text{background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* SWIPE */
+.card-stack{position:relative;height:clamp(340px,52vh,430px);margin-bottom:14px}
+.tip-card{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--s1);border:1px solid var(--border2);cursor:grab;user-select:none;touch-action:none}
+.tip-card:active{cursor:grabbing}
+.tip-card.back{transform:scale(0.94) translateY(10px);z-index:1}
+.tip-card.back2{transform:scale(0.88) translateY(20px);z-index:0;opacity:.4}
+.tip-card.front{z-index:2}
+.tip-card.fly-left{transform:translateX(-140%) rotate(-22deg)!important;transition:transform .36s cubic-bezier(.4,0,.2,1)}
+.tip-card.fly-right{transform:translateX(140%) rotate(22deg)!important;transition:transform .36s cubic-bezier(.4,0,.2,1)}
+.card-emoji-bg{height:220px;display:flex;align-items:center;justify-content:center;font-size:72px;background:var(--s2);position:relative}
+.card-go{position:absolute;bottom:0;left:0;right:0;height:50px;background:linear-gradient(transparent,var(--s1))}
+.card-body{padding:13px 16px 16px}
+.card-cat{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:5px}
+.card-title{font-family:'Clash Display',sans-serif;font-weight:600;font-size:17px;line-height:1.25;margin-bottom:6px}
+.card-desc{font-size:12px;color:var(--muted);line-height:1.65}
+.card-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.ctag{background:var(--s3);border-radius:20px;padding:3px 8px;font-size:10px;color:var(--muted)}
+.card-xp{position:absolute;top:12px;right:12px;background:#000000cc;backdrop-filter:blur(8px);border:1px solid #F59E0B44;border-radius:8px;padding:3px 8px;font-size:10px;font-weight:700;color:#CCCCCC}
+.vote-ol{position:absolute;top:16px;padding:4px 10px;border-radius:7px;font-family:'Clash Display',sans-serif;font-weight:700;font-size:15px;letter-spacing:1.5px;opacity:0;z-index:20;border:2.5px solid;pointer-events:none}
+.vote-ol.nope{left:14px;color:#EF4444;border-color:#EF4444;transform:rotate(-10deg)}
+.vote-ol.yep{right:14px;color:var(--green);border-color:var(--green);transform:rotate(10deg)}
+.action-row{display:flex;justify-content:center;align-items:center;gap:12px}
+.abtn{border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;flex-shrink:0}
+.abtn:active{transform:scale(.86)!important}
+.abtn-skip{width:52px;height:52px;font-size:20px;background:var(--s2);border:1px solid var(--border2)}
+.abtn-main{width:64px;height:64px;font-size:22px;background:var(--grad);box-shadow:0 4px 20px #DDDDDD40}
+.abtn-boost{width:52px;height:52px;font-size:19px;background:var(--s2);border:1px solid var(--border2)}
+.swipe-toast{background:var(--s2);border:1px solid #10B98122;border-radius:13px;padding:10px 13px;margin-bottom:12px;display:none;align-items:center;gap:9px;animation:sIn .25s ease}
+.swipe-toast.show{display:flex}
+@keyframes sIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+/* AI GLOW-UP */
+.glowup-hero{background:var(--s1);border:1px solid var(--border2);border-radius:22px;overflow:hidden;margin-bottom:14px}
+.glowup-top{background:var(--s2);padding:18px;text-align:center}
+.ai-badge{display:inline-flex;align-items:center;gap:5px;background:#BBBBBB15;border:1px solid #BBBBBB33;border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--violet2);margin-bottom:12px}
+.ai-badge-dot{width:5px;height:5px;border-radius:50%;background:var(--violet2);animation:pulse 2s infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+.hero-title{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;line-height:1.2;margin-bottom:6px}
+.upload-zone{margin:14px 0;border:1.5px dashed #ffffff12;border-radius:18px;padding:24px 18px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;background:var(--s2)}
+.upload-zone:hover{border-color:#DDDDDD33;background:#DDDDDD0A}
+.upload-zone.has-img{border-style:solid;border-color:#BBBBBB33;padding:0}
+.upload-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:10;font-size:16px}
+.preview-img{width:100%;border-radius:16px;display:block;max-height:280px;object-fit:cover}
+.change-btn{position:absolute;top:8px;right:8px;background:#000000bb;backdrop-filter:blur(8px);border:1px solid #ffffff22;border-radius:8px;padding:4px 9px;font-size:10px;font-weight:600;color:#fff;cursor:pointer;z-index:10}
+.loading-wrap{padding:24px 0;text-align:center;display:none}
+.loading-wrap.show{display:block}
+.load-orb{width:52px;height:52px;border-radius:50%;background:var(--grad);margin:0 auto 14px;animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.18);opacity:.6}}
+.load-steps{margin-top:14px;display:flex;flex-direction:column;gap:5px}
+.lstep{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:7px;justify-content:center;opacity:0;transition:opacity .4s}
+.lstep.active{opacity:1;color:var(--violet2)}
+.lstep.done{opacity:.45;color:var(--green)}
+.results{display:none}
+.results.show{display:block}
+.rl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rl::before{content:'';width:12px;height:1px;background:var(--muted)}
+.potential-split{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;position:relative;margin-bottom:16px;border:1px solid var(--border2)}
+.ps-side{position:relative}
+.ps-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:#000000cc;backdrop-filter:blur(6px);border-radius:6px;padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.ps-label.now{color:#aaa}
+.ps-label.pot{color:var(--rose2)}
+.ps-divider{position:absolute;top:0;left:50%;width:2px;height:100%;background:var(--grad);z-index:5}
+.ps-glow{position:absolute;inset:0;background:linear-gradient(135deg,#DDDDDD18,#BBBBBB18);pointer-events:none}
+.score-row{display:flex;align-items:center;gap:14px;background:var(--s2);border:1px solid var(--border2);border-radius:18px;padding:14px 16px;margin-bottom:16px}
+.score-ring-svg{width:64px;height:64px;flex-shrink:0}
+.score-num{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.insight-card{background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:13px 14px;display:flex;gap:11px;align-items:flex-start;margin-bottom:9px}
+.ic-icon{font-size:19px;flex-shrink:0;margin-top:1px}
+.ic-title{font-weight:700;font-size:13px;margin-bottom:3px;font-family:'Clash Display',sans-serif}
+.ic-text{font-size:11px;color:var(--muted);line-height:1.65}
+.ic-impact{display:inline-flex;align-items:center;gap:3px;margin-top:5px;border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700;letter-spacing:.5px}
+.share-result-row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.share-result-btn{flex:1;min-width:100px;padding:10px;border:none;border-radius:12px;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;font-family:'Cabinet Grotesk',sans-serif;transition:transform .15s}
+.share-result-btn:active{transform:scale(.96)}
+.share-btn-whatsapp{background:#25D36622;border:1px solid #25D36644;color:#25D366}
+.share-btn-copy{background:var(--s3);border:1px solid var(--border2);color:var(--muted)}
+.share-btn-tiktok{background:#00000044;border:1px solid #ffffff22;color:#fff}
+
+/* PROGRESS */
+.progress-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.add-photo-btn{background:var(--grad);border:none;border-radius:10px;padding:6px 12px;font-size:11px;font-weight:600;color:#fff;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;transition:transform .15s}
+.add-photo-btn:active{transform:scale(.95)}
+.compare-btn{background:var(--s2);border:1px solid var(--border2);border-radius:10px;padding:6px 12px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+.progress-timeline{display:flex;flex-direction:column;gap:10px}
+.prog-entry{background:var(--s1);border:1px solid var(--border2);border-radius:16px;overflow:hidden;display:flex}
+.prog-img-wrap{width:90px;height:90px;flex-shrink:0;overflow:hidden}
+.prog-img{width:100%;height:100%;object-fit:cover}
+.prog-img-placeholder{width:100%;height:100%;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:28px}
+.prog-info{padding:12px 14px;flex:1}
+.prog-date{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.5px;margin-bottom:4px}
+.prog-score{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.prog-note{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.5}
+.prog-delta{display:inline-flex;align-items:center;gap:3px;margin-top:5px;font-size:11px;font-weight:700}
+.prog-delta.up{color:var(--green)}
+.prog-empty{text-align:center;padding:36px 0;color:var(--muted);font-size:13px;line-height:1.8}
+.prog-upload-zone{border:1.5px dashed #ffffff10;border-radius:16px;padding:22px;text-align:center;cursor:pointer;position:relative;overflow:hidden;background:var(--s2);margin-bottom:12px}
+.prog-upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.prog-week-input{width:100%;padding:10px 12px;background:var(--s2);border:1px solid var(--border2);border-radius:11px;color:var(--text);font-size:13px;font-family:'Cabinet Grotesk',sans-serif;margin-bottom:10px;outline:none}
+.prog-week-input:focus{border-color:#DDDDDD66}
+.save-prog-btn{width:100%;padding:12px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer}
+.save-prog-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* BEFORE/AFTER SLIDER */
+.ba-container{position:relative;border-radius:18px;overflow:hidden;margin-bottom:16px;user-select:none;touch-action:none}
+.ba-after{position:absolute;inset:0}
+.ba-after img{width:100%;height:100%;object-fit:cover;display:block}
+.ba-before{position:absolute;inset:0;overflow:hidden}
+.ba-before img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;top:0;left:0}
+.ba-divider{position:absolute;top:0;bottom:0;width:3px;background:#fff;cursor:ew-resize;z-index:10;transform:translateX(-50%)}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;box-shadow:0 2px 12px #00000066}
+.ba-label-before{position:absolute;bottom:10px;left:12px;background:#000000cc;backdrop-filter:blur(6px);border-radius:6px;padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:#aaa;text-transform:uppercase}
+.ba-label-after{position:absolute;bottom:10px;right:12px;background:#000000cc;backdrop-filter:blur(6px);border-radius:6px;padding:3px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:var(--rose2);text-transform:uppercase}
+.ba-empty{background:var(--s2);border:1px solid var(--border2);border-radius:18px;padding:28px;text-align:center;margin-bottom:16px;color:var(--muted);font-size:13px;line-height:1.8}
+
+/* COACH */
+.chat-wrap{display:flex;flex-direction:column;height:calc(100vh - 210px);height:calc(100dvh - 210px);max-height:560px}
+.chat-msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding-bottom:10px}
+.msg{max-width:82%;animation:msgIn .2s ease}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.msg.ai{align-self:flex-start}
+.msg.user{align-self:flex-end}
+.msg-bubble{padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.65}
+.msg.ai .msg-bubble{background:var(--s2);border:1px solid var(--border2);border-radius:16px 16px 16px 4px;color:var(--text)}
+.msg.user .msg-bubble{background:var(--grad);color:#fff;border-radius:16px 16px 4px 16px}
+.msg-avatar{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;background:var(--s3);margin-bottom:4px;border:1px solid var(--border2)}
+.ai-typing{display:flex;gap:4px;align-items:center;padding:10px 14px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bounce 1.2s infinite}
+.dot:nth-child(2){animation-delay:.2s}
+.dot:nth-child(3){animation-delay:.4s}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-6px)}}
+.chat-input-row{display:flex;gap:6px;padding-top:10px;border-top:1px solid var(--border);flex-shrink:0;align-items:flex-end}
+.chat-attach-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--border2);background:var(--s2);color:var(--muted);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;overflow:hidden}
+.chat-attach-input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.chat-input{flex:1;padding:11px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:13px;color:var(--text);font-size:13px;font-family:'Cabinet Grotesk',sans-serif;outline:none}
+.chat-input:focus{border-color:#DDDDDD66}
+.chat-input::placeholder{color:var(--muted)}
+.chat-send{width:42px;height:42px;border-radius:12px;border:none;background:var(--grad);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-send:disabled{opacity:.4;cursor:not-allowed}
+.quick-chips{display:flex;gap:6px;flex-wrap:wrap;padding-bottom:8px}
+.chip{background:var(--s2);border:1px solid var(--border2);border-radius:20px;padding:5px 11px;font-size:11px;color:var(--muted);cursor:pointer;transition:all .2s;white-space:nowrap}
+.chip:hover{border-color:#DDDDDD44;color:var(--rose)}
+.msg-img{width:180px;height:140px;object-fit:cover;border-radius:12px;display:block;margin-bottom:4px}
+.save-to-vault-btn{background:var(--s3);border:1px solid #BBBBBB33;border-radius:8px;padding:5px 10px;font-size:10px;font-weight:700;color:var(--violet2);cursor:pointer;margin-top:6px;display:inline-flex;align-items:center;gap:4px;font-family:'Cabinet Grotesk',sans-serif}
+.save-to-vault-btn.saved{color:var(--green);border-color:#10B98133;cursor:default}
+
+/* ROUTINE */
+.glow-card{background:var(--s1);border:1px solid var(--border2);border-radius:20px;padding:18px;margin-bottom:16px;text-align:center;position:relative;overflow:hidden}
+.glow-card::before{content:'';position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:120px;height:120px;background:radial-gradient(circle,#BBBBBB20,transparent 70%);pointer-events:none}
+.big-num{font-family:'Clash Display',sans-serif;font-size:62px;font-weight:700;line-height:1;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.level-card{background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:14px 16px;margin-bottom:14px}
+.level-row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.level-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--grad);flex-shrink:0}
+.xp-track{height:6px;background:var(--s3);border-radius:3px;overflow:hidden}
+.xp-track-fill{height:100%;background:var(--grad);border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1)}
+.xp-track-label{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px}
+.bar-row{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.bar-lbl{font-size:11px;color:var(--muted);width:68px;flex-shrink:0}
+.bar-track{flex:1;height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;border-radius:2px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.bar-v{font-size:11px;font-weight:500;width:24px;text-align:right}
+.habit-item{background:var(--s1);border:1px solid var(--border2);border-radius:13px;padding:12px 13px;display:flex;align-items:center;gap:11px;cursor:pointer;transition:background .15s;margin-bottom:7px}
+.habit-item:hover{background:var(--s2)}
+.h-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.h-info{flex:1}
+.h-name{font-size:13px;font-weight:500}
+.h-time{font-size:10px;color:var(--muted);margin-top:1px}
+.h-xp{font-size:9px;font-weight:700;color:#CCCCCC;margin-top:2px}
+.h-check{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--s4);display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .2s;flex-shrink:0}
+.h-check.done{background:var(--green);border-color:var(--green);color:#fff}
+.freeze-row{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid #22D3EE22;border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.freeze-btn{background:var(--s3);border:1px solid #22D3EE33;border-radius:9px;padding:6px 12px;font-size:11px;font-weight:700;color:var(--cyan);cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;white-space:nowrap}
+.freeze-btn:disabled{opacity:.4;cursor:not-allowed}
+.graph-wrap{background:var(--s2);border:1px solid var(--border2);border-radius:16px;padding:14px;margin-bottom:16px}
+.graph-locked{background:var(--s2);border:1px solid #333333;border-radius:16px;padding:24px;text-align:center;margin-bottom:16px}
+.ach-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.ach-card{background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:13px 12px;text-align:center;position:relative;overflow:hidden;transition:transform .2s}
+.ach-card:hover{transform:translateY(-2px)}
+.ach-card.locked{opacity:.4;filter:grayscale(.8)}
+.ach-card.locked::after{content:'🔒';position:absolute;top:6px;right:8px;font-size:11px}
+.ach-card.unlocked{border-color:#F59E0B33}
+.ach-card.unlocked::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#F59E0B0A,transparent 60%)}
+.ach-icon{font-size:28px;margin-bottom:6px}
+.ach-name{font-family:'Clash Display',sans-serif;font-size:12px;font-weight:600;margin-bottom:2px}
+.ach-desc{font-size:10px;color:var(--muted);line-height:1.4}
+.pdf-export-btn{width:100%;padding:13px;border:none;border-radius:14px;background:var(--s2);border:1px solid var(--border2);color:var(--text);font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;transition:all .2s}
+.pdf-export-btn:hover{background:var(--s3);border-color:#DDDDDD33}
+
+/* WEEKLY REPORT */
+.report-card{background:linear-gradient(145deg,#0F0F1C,#0A1A1C);border:1px solid #DDDDDD22;border-radius:20px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.report-card::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,#DDDDDD20,transparent 70%)}
+.report-week{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.report-title{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;margin-bottom:14px}
+.report-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.report-stat{background:#ffffff08;border-radius:12px;padding:10px 8px;text-align:center}
+.report-stat-val{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.report-stat-lbl{font-size:10px;color:var(--muted);margin-top:3px}
+.report-insight{font-size:12px;color:var(--muted);line-height:1.65;border-top:1px solid #ffffff0A;padding-top:12px}
+
+/* LEADERBOARD */
+.lb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.lb-tabs{display:flex;gap:4px;background:var(--s2);border-radius:10px;padding:3px}
+.lb-tab{padding:5px 12px;border-radius:8px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.lb-tab.active{background:var(--s1);color:var(--text)}
+.lb-entry{display:flex;align-items:center;gap:12px;background:var(--s1);border:1px solid var(--border2);border-radius:14px;padding:12px 14px;margin-bottom:8px;transition:all .2s}
+.lb-entry.me{border-color:#DDDDDD33;background:linear-gradient(135deg,#DDDDDD08,#BBBBBB08)}
+.lb-rank{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;width:28px;flex-shrink:0;text-align:center}
+.lb-rank.top1{color:#CCCCCC}
+.lb-rank.top2{color:#aaa}
+.lb-rank.top3{color:#cd7f32}
+.lb-avatar{width:36px;height:36px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.lb-info{flex:1}
+.lb-name{font-size:13px;font-weight:600;font-family:'Clash Display',sans-serif}
+.lb-streak{font-size:10px;color:var(--muted);margin-top:2px}
+.lb-score{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* SHARE CARD */
+.share-preview{background:var(--s1);border:1px solid var(--border2);border-radius:20px;overflow:hidden;margin-bottom:14px}
+.share-card-inner{background:linear-gradient(145deg,#060C10,#071018);padding:24px;position:relative;overflow:hidden}
+.share-card-inner::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:radial-gradient(circle,#DDDDDD30,transparent 70%)}
+.share-card-inner::after{content:'';position:absolute;bottom:-40px;left:-40px;width:140px;height:140px;background:radial-gradient(circle,#BBBBBB30,transparent 70%)}
+.sc-logo{font-family:'Clash Display',sans-serif;font-size:16px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:16px}
+.sc-score-big{font-family:'Clash Display',sans-serif;font-size:52px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.sc-bars{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.sc-bar-row{display:flex;align-items:center;gap:7px}
+.sc-bar-lbl{font-size:9px;color:#ffffff66;width:54px;flex-shrink:0}
+.sc-bar-track{flex:1;height:3px;background:#ffffff12;border-radius:2px;overflow:hidden}
+.sc-bar-fill{height:100%;border-radius:2px}
+.sc-footer{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ffffff0A;padding-top:12px}
+.sc-tag{font-size:10px;color:#ffffff44;font-weight:600;letter-spacing:.5px}
+.sc-cta{font-size:9px;color:var(--violet2);font-weight:700;letter-spacing:.5px}
+.sc-badges{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
+.sc-badge{background:#ffffff0A;border-radius:6px;padding:3px 7px;font-size:9px;font-weight:600;color:#ffffff77}
+.share-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.share-btn{padding:11px;border:none;border-radius:13px;font-family:'Clash Display',sans-serif;font-weight:600;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:transform .15s}
+.share-btn:active{transform:scale(.96)}
+.share-btn-copy{background:var(--s2);border:1px solid var(--border2);color:var(--text)}
+.share-btn-dl{background:var(--grad);color:#fff}
+.share-social-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px}
+.social-btn{padding:9px;border:none;border-radius:11px;font-size:11px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;transition:transform .15s;font-family:'Cabinet Grotesk',sans-serif}
+.social-btn:active{transform:scale(.96)}
+.social-wa{background:#25D36622;border:1px solid #25D36644;color:#25D366}
+.social-tt{background:#00000044;border:1px solid #ffffff22;color:#fff}
+.social-ig{background:#E1306C22;border:1px solid #E1306C44;color:#E1306C}
+.copied-msg{text-align:center;font-size:11px;color:var(--green);opacity:0;transition:opacity .3s}
+.copied-msg.show{opacity:1}
+
+/* TIKTOK CARD */
+.tiktok-card{background:linear-gradient(145deg,#060C10,#071018);border-radius:20px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden;border:1px solid #DDDDDD22;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:space-between;max-height:400px}
+.tiktok-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#DDDDDD10,#BBBBBB10)}
+.tt-logo{font-family:'Clash Display',sans-serif;font-size:14px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tt-score{font-family:'Clash Display',sans-serif;font-size:72px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;text-align:center}
+.tt-label{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+.tt-bars{display:flex;flex-direction:column;gap:6px}
+.tt-bar-row{display:flex;align-items:center;gap:8px}
+.tt-bar-lbl{font-size:10px;color:#ffffff88;width:60px}
+.tt-bar-track{flex:1;height:4px;background:#ffffff15;border-radius:2px;overflow:hidden}
+.tt-bar-fill{height:100%;border-radius:2px}
+.tt-cta{font-size:11px;color:var(--rose2);font-weight:700;text-align:center;letter-spacing:.5px}
+
+/* VAULT */
+.vault-storage-bar{background:var(--s1);border:1px solid var(--border2);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.vsb-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.vsb-track{height:4px;background:var(--s3);border-radius:2px;overflow:hidden}
+.vsb-fill{height:100%;border-radius:2px;background:var(--grad)}
+.vault-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vault-card{background:var(--s1);border:1px solid var(--border2);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .2s}
+.vault-card:hover{transform:translateY(-2px)}
+.vault-thumb{width:100%;height:110px;object-fit:cover;display:block;background:var(--s2)}
+.vault-thumb-placeholder{width:100%;height:110px;background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:30px}
+.vault-info{padding:10px}
+.vault-date{font-size:9px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.vault-score{font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.vault-source{font-size:9px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:5px}
+.vault-source.glowup{background:#DDDDDD15;color:var(--rose2)}
+.vault-source.coach{background:#BBBBBB15;color:var(--violet2)}
+.vault-source.manual{background:#10B98115;color:var(--green)}
+.vault-summary{font-size:10px;color:var(--muted);line-height:1.55;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vault-tags{display:flex;gap:4px;flex-wrap:wrap}
+.vault-tag{background:var(--s3);border-radius:10px;padding:2px 7px;font-size:9px;color:var(--muted)}
+.vault-empty{grid-column:1/-1;text-align:center;padding:40px 0;color:var(--muted);font-size:13px;line-height:1.9}
+
+/* FACE SCAN */
+.scan-viewport{position:relative;border-radius:16px;overflow:hidden;background:#000;flex-shrink:0;width:100%;aspect-ratio:3/4;max-height:min(420px,55vw)}
+.scan-video{width:100%;height:100%;object-fit:cover;display:block;transform:scaleX(-1)}
+.scan-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-frozen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.scan-reticle{position:absolute;inset:0;pointer-events:none}
+.scan-corner{position:absolute;width:24px;height:24px;border-color:#DDDDDD;border-style:solid;opacity:.8}
+.scan-corner.tl{top:16px;left:16px;border-width:3px 0 0 3px;border-radius:4px 0 0 0}
+.scan-corner.tr{top:16px;right:16px;border-width:3px 3px 0 0;border-radius:0 4px 0 0}
+.scan-corner.bl{bottom:16px;left:16px;border-width:0 0 3px 3px;border-radius:0 0 0 4px}
+.scan-corner.br{bottom:16px;right:16px;border-width:0 3px 3px 0;border-radius:0 0 4px 0}
+.scan-hline{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#DDDDDD88,transparent);animation:scanLine 2.5s ease-in-out infinite}
+@keyframes scanLine{0%{top:15%;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:85%;opacity:0}}
+.scan-locked-overlay{position:absolute;inset:0;background:#000000cc;backdrop-filter:blur(10px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:16px}
+.scan-controls{display:flex;gap:10px;margin-top:12px;align-items:center;justify-content:center}
+.scan-btn{border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .15s;flex-shrink:0}
+.scan-btn:active{transform:scale(.88)!important}
+.scan-btn-main{width:68px;height:68px;font-size:26px;background:var(--grad);box-shadow:0 4px 24px #DDDDDD50}
+.scan-btn-main.scanning{animation:scanPulse 1s ease-in-out infinite}
+@keyframes scanPulse{0%,100%{box-shadow:0 4px 24px #DDDDDD50}50%{box-shadow:0 4px 40px #DDDDDD99,0 0 0 8px #DDDDDD22}}
+.scan-btn-main:disabled{opacity:.5;cursor:not-allowed;animation:none}
+.scan-btn-side{width:50px;height:50px;font-size:20px;background:var(--s2);border:1px solid var(--border2)}
+.scan-status{margin-top:10px;text-align:center;font-size:12px;color:var(--muted);min-height:18px}
+.scan-status.active{color:var(--rose)}
+.scan-status.done{color:var(--green)}
+.scan-results{margin-top:14px;display:none;flex-direction:column;gap:8px}
+.scan-results.show{display:flex}
+.annotation-item{background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:12px 14px;display:flex;gap:11px;align-items:flex-start;animation:fadeUp .4s ease forwards;opacity:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.ann-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
+.ann-zone{font-family:'Clash Display',sans-serif;font-size:13px;font-weight:600;margin-bottom:3px}
+.ann-tip{font-size:11px;color:var(--muted);line-height:1.6}
+.ann-priority{display:inline-flex;align-items:center;gap:3px;margin-top:5px;border-radius:5px;padding:2px 7px;font-size:9px;font-weight:700}
+.scan-voice-btn{background:var(--s2);border:1px solid var(--border2);border-radius:12px;padding:8px 14px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Cabinet Grotesk',sans-serif}
+.scan-voice-btn.speaking{border-color:#DDDDDD44;color:var(--rose);animation:voicePulse 1s ease infinite}
+@keyframes voicePulse{0%,100%{opacity:1}50%{opacity:.6}}
+.scan-save-btn{background:var(--grad);border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+
+/* SETTINGS */
+.settings-section{margin-bottom:20px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;background:var(--s1);border:1px solid var(--border2);border-radius:13px;padding:13px 14px;margin-bottom:8px;cursor:pointer;transition:background .15s}
+.settings-row:hover{background:var(--s2)}
+.settings-row-left{display:flex;align-items:center;gap:12px}
+.settings-row-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.settings-row-title{font-size:14px;font-weight:500}
+.settings-row-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.toggle{width:44px;height:26px;border-radius:13px;border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0}
+.toggle.on{background:var(--rose)}
+.toggle.off{background:var(--s4)}
+.toggle-knob{position:absolute;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle.on .toggle-knob{left:21px}
+.toggle.off .toggle-knob{left:3px}
+.danger-btn{width:100%;padding:13px;border:1px solid #EF444433;border-radius:13px;background:#EF444410;color:#EF4444;font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer;transition:background .2s;margin-bottom:8px}
+.danger-btn:hover{background:#EF444420}
+.profile-avatar{width:70px;height:70px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 12px}
+.profile-name-input{width:100%;padding:10px 14px;background:var(--s2);border:1px solid var(--border2);border-radius:11px;color:var(--text);font-size:15px;font-family:'Clash Display',sans-serif;font-weight:600;outline:none;text-align:center;margin-bottom:8px}
+.profile-name-input:focus{border-color:#DDDDDD66}
+.save-profile-btn{width:100%;padding:11px;border:none;border-radius:12px;background:var(--grad);color:#fff;font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;cursor:pointer;margin-bottom:16px}
+
+/* REFERRAL */
+.referral-card{background:linear-gradient(135deg,#DDDDDD18,#BBBBBB18);border:1px solid #DDDDDD33;border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}
+.referral-code{font-family:'Clash Display',sans-serif;font-size:28px;font-weight:700;letter-spacing:4px;background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin:10px 0}
+.copy-code-btn{background:var(--grad);border:none;border-radius:12px;padding:10px 24px;font-family:'Clash Display',sans-serif;font-weight:600;font-size:14px;color:#fff;cursor:pointer;margin-top:8px}
+
+/* PREMIUM / PAYWALL */
+.premium-tag{background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;font-size:10px;letter-spacing:.5px}
+.paywall-overlay{position:fixed;inset:0;background:#000000ee;z-index:800;display:none;align-items:flex-end;justify-content:center;backdrop-filter:blur(6px)}
+.paywall-overlay.open{display:flex}
+.paywall-sheet{background:var(--s1);border-radius:28px 28px 0 0;width:100%;max-width:430px;padding:28px 22px 40px;animation:sheetUp .35s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden;max-height:92vh;overflow-y:auto}
+.paywall-sheet::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:260px;height:160px;background:radial-gradient(circle,#F59E0B18,transparent 70%);pointer-events:none}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.pw-handle{width:36px;height:4px;background:var(--s4);border-radius:2px;margin:0 auto 22px}
+.pw-crown{font-size:42px;text-align:center;margin-bottom:10px}
+.pw-title{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:6px}
+.pw-title span{background:var(--grad-gold);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pw-sub{font-size:13px;color:var(--muted);text-align:center;line-height:1.6;margin-bottom:18px}
+.pw-trial-badge{background:linear-gradient(135deg,#10B98122,#22D3EE22);border:1px solid #10B98133;border-radius:10px;padding:8px 14px;text-align:center;font-size:12px;color:var(--green);font-weight:600;margin-bottom:18px}
+.pw-features{display:flex;flex-direction:column;gap:9px;margin-bottom:18px}
+.pw-feature{display:flex;align-items:center;gap:12px;background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:11px 14px}
+.pw-feat-icon{font-size:19px;flex-shrink:0}
+.pw-feat-title{font-size:13px;font-weight:600;font-family:'Clash Display',sans-serif;margin-bottom:2px}
+.pw-feat-desc{font-size:11px;color:var(--muted)}
+.pw-price-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.pw-price{font-family:'Clash Display',sans-serif;font-size:32px;font-weight:700}
+.pw-cta{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,#1a0008,#4a0020,#1a0008);color:#fff;font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:10px;box-shadow:0 4px 24px #80002044;border:1px solid #80002055}
+.pw-dismiss{width:100%;padding:10px;border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+.pw-terms{text-align:center;font-size:10px;color:var(--muted);margin-top:6px;line-height:1.6}
+.limit-upgrade-btn{background:var(--grad-gold);border:none;border-radius:12px;padding:10px 20px;font-size:13px;font-weight:700;color:#fff;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+
+/* XP POPUP */
+.xp-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0);background:var(--s2);border:1px solid #F59E0B44;border-radius:20px;padding:24px 32px;text-align:center;z-index:999;transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .3s;opacity:0;pointer-events:none}
+.xp-popup.show{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.xp-popup-num{font-family:'Clash Display',sans-serif;font-size:48px;font-weight:700;color:#CCCCCC;line-height:1}
+.xp-popup-close{margin-top:14px;background:var(--s3);border:none;border-radius:10px;padding:8px 20px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+
+/* VAULT DETAIL */
+.vault-detail-overlay{position:fixed;inset:0;background:#000000dd;z-index:500;display:none;align-items:flex-end;justify-content:center}
+.vault-detail-overlay.open{display:flex}
+.vault-detail-sheet{background:var(--s1);border-radius:22px 22px 0 0;width:100%;max-width:430px;max-height:90vh;overflow-y:auto;padding:20px;animation:sheetUp .3s cubic-bezier(.4,0,.2,1)}
+.vd-handle{width:36px;height:4px;background:var(--s4);border-radius:2px;margin:0 auto 18px}
+.vd-img{width:100%;border-radius:14px;display:block;max-height:260px;object-fit:cover;margin-bottom:14px}
+.vd-close{float:right;background:var(--s2);border:none;border-radius:8px;padding:5px 10px;font-size:11px;font-weight:600;color:var(--muted);cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+.vd-delete{background:#EF444418;border:1px solid #EF444433;border-radius:10px;padding:10px;width:100%;font-size:13px;font-weight:600;color:#EF4444;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif;margin-top:14px}
+.tag-input-row{display:flex;gap:6px;margin-top:8px}
+.tag-input{flex:1;padding:8px 10px;background:var(--s2);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-size:12px;font-family:'Cabinet Grotesk',sans-serif;outline:none}
+.tag-add-btn{padding:8px 12px;background:var(--s2);border:1px solid var(--border2);border-radius:9px;color:var(--muted);font-size:12px;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+
+/* ONBOARDING */
+.onboard-overlay{position:fixed;inset:0;background:var(--bg);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:env(safe-area-inset-bottom,20px)}
+.onboard-overlay.hidden{display:none}
+.onboard-bg{position:absolute;inset:0;overflow:hidden}
+.onboard-bg-orb1{position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,#DDDDDD18,transparent 60%)}
+.onboard-bg-orb2{position:absolute;bottom:-100px;right:-100px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,#BBBBBB20,transparent 60%)}
+.onboard-sheet{background:var(--s1);border-radius:28px 28px 0 0;width:100%;max-width:430px;padding:28px 24px 40px;position:relative;z-index:2;animation:sheetUp .5s ease}
+.onboard-step{display:none}
+.onboard-step.active{display:block}
+.onboard-icon{font-size:52px;text-align:center;margin-bottom:16px}
+.onboard-title{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:8px}
+.onboard-sub{font-size:14px;color:var(--muted);text-align:center;line-height:1.65;margin-bottom:24px}
+.onboard-options{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.onboard-option{background:var(--s2);border:1.5px solid var(--border2);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:12px}
+.onboard-option:hover,.onboard-option.selected{border-color:#DDDDDD66;background:#DDDDDD0A}
+.onboard-option.selected::after{content:'✓';margin-left:auto;color:var(--rose);font-weight:700;font-size:16px}
+.onboard-option-icon{font-size:22px;flex-shrink:0}
+.onboard-option-title{font-size:14px;font-weight:600;font-family:'Clash Display',sans-serif}
+.onboard-option-sub{font-size:11px;color:var(--muted);margin-top:1px}
+.onboard-next{width:100%;padding:15px;border:none;border-radius:16px;background:var(--grad);color:#fff;font-family:'Clash Display',sans-serif;font-weight:700;font-size:16px;cursor:pointer;margin-bottom:10px}
+.onboard-skip{width:100%;padding:8px;border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:'Cabinet Grotesk',sans-serif}
+.onboard-dots{display:flex;gap:6px;justify-content:center;margin-bottom:20px}
+.onboard-dot{width:6px;height:6px;border-radius:50%;background:var(--s4);transition:all .3s}
+.onboard-dot.active{width:20px;background:var(--rose)}
+
+/* NAV */
+.bnav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--bg);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 0 env(safe-area-inset-bottom,18px);z-index:200}
+.nbtn{background:none;border:none;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px;border-radius:10px;transition:color .2s;font-family:'Cabinet Grotesk',sans-serif}
+.nbtn.active{color:#FFFFFF}
+.ni{font-size:17px}
+.nl{font-size:9px;font-weight:600;letter-spacing:.4px}
+</style>
+</head>
+<body>
+
+<!-- ONBOARDING -->
+<div class="onboard-overlay" id="onboardOverlay">
+  <div class="onboard-bg"><div class="onboard-bg-orb1"></div><div class="onboard-bg-orb2"></div></div>
+  <div class="onboard-sheet">
+    <div class="onboard-dots"><div class="onboard-dot active"></div><div class="onboard-dot"></div><div class="onboard-dot"></div><div class="onboard-dot"></div></div>
+
+    <!-- Step 1: Welcome -->
+    <div class="onboard-step active" id="ob-step-0">
+      <div class="onboard-icon">✨</div>
+      <div class="onboard-title">Welcome to <span style="background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">ASCND</span></div>
+      <div class="onboard-sub">Your AI-powered looksmaxxing coach. Let's personalize your experience in 60 seconds.</div>
+      <button class="onboard-next" onclick="obNext()">Let's Go →</button>
+      <button class="onboard-skip" onclick="obSkip()">Skip setup</button>
+    </div>
+
+    <!-- Step 2: Goal -->
+    <div class="onboard-step" id="ob-step-1">
+      <div class="onboard-icon">🎯</div>
+      <div class="onboard-title">What's your main goal?</div>
+      <div class="onboard-sub">We'll prioritize tips that match what you're working toward.</div>
+      <div class="onboard-options" id="ob-goal-options">
+        <div class="onboard-option" onclick="obSelect(this,'goal','glow')" data-val="glow"><div class="onboard-option-icon">✨</div><div><div class="onboard-option-title">Skin Glow-Up</div><div class="onboard-option-sub">Clearer, brighter, healthier skin</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'goal','jawline')" data-val="jawline"><div class="onboard-option-icon">💪</div><div><div class="onboard-option-title">Jawline & Structure</div><div class="onboard-option-sub">Define facial structure and bone structure</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'goal','hair')" data-val="hair"><div class="onboard-option-icon">🌿</div><div><div class="onboard-option-title">Hair & Grooming</div><div class="onboard-option-sub">Thicker hair, better grooming habits</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'goal','overall')" data-val="overall"><div class="onboard-option-icon">🚀</div><div><div class="onboard-option-title">Overall Maxxing</div><div class="onboard-option-sub">Improve everything at once</div></div></div>
+      </div>
+      <button class="onboard-next" onclick="obNext()">Continue →</button>
+    </div>
+
+    <!-- Step 3: Skin type -->
+    <div class="onboard-step" id="ob-step-2">
+      <div class="onboard-icon">🧴</div>
+      <div class="onboard-title">What's your skin type?</div>
+      <div class="onboard-sub">This helps us recommend the right products and routines for you.</div>
+      <div class="onboard-options" id="ob-skin-options">
+        <div class="onboard-option" onclick="obSelect(this,'skin','oily')" data-val="oily"><div class="onboard-option-icon">💧</div><div><div class="onboard-option-title">Oily</div><div class="onboard-option-sub">Shiny, prone to breakouts</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'skin','dry')" data-val="dry"><div class="onboard-option-icon">🏜️</div><div><div class="onboard-option-title">Dry</div><div class="onboard-option-sub">Tight, flaky, needs moisture</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'skin','combo')" data-val="combo"><div class="onboard-option-icon">⚖️</div><div><div class="onboard-option-title">Combination</div><div class="onboard-option-sub">Oily T-zone, dry cheeks</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'skin','normal')" data-val="normal"><div class="onboard-option-icon">😊</div><div><div class="onboard-option-title">Normal / Not sure</div><div class="onboard-option-sub">Balanced, no major concerns</div></div></div>
+      </div>
+      <button class="onboard-next" onclick="obNext()">Continue →</button>
+    </div>
+
+    <!-- Step 4: Biggest concern -->
+    <div class="onboard-step" id="ob-step-3">
+      <div class="onboard-icon">🔍</div>
+      <div class="onboard-title">Biggest concern right now?</div>
+      <div class="onboard-sub">Your tip deck will be filtered to focus here first.</div>
+      <div class="onboard-options" id="ob-concern-options">
+        <div class="onboard-option" onclick="obSelect(this,'concern','acne')" data-val="acne"><div class="onboard-option-icon">😤</div><div><div class="onboard-option-title">Acne & Breakouts</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'concern','aging')" data-val="aging"><div class="onboard-option-icon">⏳</div><div><div class="onboard-option-title">Anti-aging & Wrinkles</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'concern','dark')" data-val="dark"><div class="onboard-option-icon">🌑</div><div><div class="onboard-option-title">Dark Circles & Puffiness</div></div></div>
+        <div class="onboard-option" onclick="obSelect(this,'concern','structure')" data-val="structure"><div class="onboard-option-icon">🦴</div><div><div class="onboard-option-title">Facial Structure</div></div></div>
+      </div>
+      <button class="onboard-next" onclick="obFinish()">Build My Plan 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" id="mainApp" style="display:none">
+  <div class="hdr">
+    <div class="logo">ASCND</div>
+    <div class="hdr-pills">
+      <div class="xp-pill" onclick="showXPPopup()">⚡ <span id="xpCount">340</span> XP</div>
+      <div class="streak-pill">🔥 <span id="streakCount">7</span></div>
+      <div class="level-badge" id="levelBadge" style="background:var(--grad)">🚀</div>
+    </div>
+  </div>
+
+  <div class="xp-bar-wrap">
+    <div class="xp-bar-row">
+      <span class="xp-bar-label" id="levelLabel">LVL 4 · ASCENDING</span>
+      <span class="xp-bar-label" id="xpLabel">340 / 500 XP</span>
+    </div>
+    <div style="display:flex;align-items:center">
+      <div class="xp-bar-track" style="flex:1;margin:0"><div class="xp-bar-fill" id="xpBarFill" style="width:68%"></div></div>
+    </div>
+  </div>
+
+  <div class="trial-banner" id="trialBanner" onclick="openPaywall('banner')">
+    <div class="trial-banner-left">
+      <div style="font-size:16px">👑</div>
+      <div><div class="trial-banner-text" id="trialBannerText">3-Day Free Trial Available</div><div class="trial-banner-sub" id="trialBannerSub">Try Premium free · No card needed</div></div>
+    </div>
+    <button class="trial-banner-btn">Upgrade</button>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" data-tab="glowup">✨ AI</div>
+    <div class="tab" data-tab="coach">🤖 Coach</div>
+    <div class="tab" data-tab="routine">📊 Routine</div>
+    <div class="tab" data-tab="swipe">✦ Tips</div>
+    </div>
+
+  <div class="screens">
+
+    <!-- SWIPE -->
+    <div class="screen" id="tab-swipe">
+      <div class="swipe-toast" id="swipeToast">
+        <div style="width:6px;height:6px;border-radius:50%;background:var(--green);flex-shrink:0"></div>
+        <div style="font-size:12px;color:var(--green)"><strong id="toastTitle"></strong></div>
+      </div>
+      <div class="card-stack" id="cardStack">
+        <div class="tip-card back2" id="card2"></div>
+        <div class="tip-card back" id="card1"></div>
+        <div class="tip-card front" id="card0"></div>
+      </div>
+      <div class="action-row">
+        <button class="abtn abtn-skip" id="btnSkip">👎</button>
+        <button class="abtn abtn-main" id="btnSave">💚</button>
+        <button class="abtn abtn-boost" id="btnBoost">⚡</button>
+      </div>
+    </div>
+
+    <!-- AI GLOW-UP -->
+    <div class="screen active" id="tab-glowup">
+      <div class="glowup-hero">
+        <div class="glowup-top">
+          <div class="ai-badge"><div class="ai-badge-dot"></div> AI Powered</div>
+          <div class="hero-title">Unlock Your <span style="background:linear-gradient(135deg,#FFFFFF,#AAAAAA);-webkit-background-clip:text;-webkit-text-fill-color:transparent">True Potential</span></div>
+          <div style="font-size:12px;color:var(--muted)">Upload a photo · get your personalized glow-up roadmap</div>
+        </div>
+      </div>
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+        <input type="file" class="upload-input" id="fileInput" accept="image/*" onclick="event.stopPropagation()">
+        <div id="uploadPH"><div style="font-size:32px;margin-bottom:8px">📸</div><div style="font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;margin-bottom:4px">Drop your photo here</div><div style="font-size:11px;color:var(--muted)">Clear front-facing photo = best results</div></div>
+        <img class="preview-img" id="previewImg" style="display:none">
+        <div class="change-btn" id="changeBtn" style="display:none" onclick="document.getElementById('fileInput').click();event.stopPropagation()">Change ↺</div>
+      </div>
+      <button onclick="document.getElementById('fileInput').click()" style="width:100%;padding:14px;border:1px solid #444;border-radius:14px;background:#1A1A1A;color:#fff;font-family:'Clash Display',sans-serif;font-weight:600;font-size:15px;cursor:pointer;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:8px" id="uploadBtn">📸 Upload Photo</button>
+      <button class="btn-grad" id="analyzeBtn" style="background:linear-gradient(135deg,#1A1A1A,#2A2A2A);border:1px solid #444;color:#fff" disabled style="width:100%;padding:14px;font-size:15px;margin-bottom:14px">✦ Analyze My Potential</button>
+      <div class="loading-wrap" id="loadWrap">
+        <div class="load-orb"></div>
+        <div style="font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600;margin-bottom:4px">Reading your features...</div>
+        <div style="font-size:12px;color:var(--muted)">AI is mapping your unique attributes</div>
+        <div class="load-steps">
+          <div class="lstep" id="ls1">✦ Detecting facial structure</div>
+          <div class="lstep" id="ls2">✦ Mapping improvement vectors</div>
+          <div class="lstep" id="ls3">✦ Building your glow-up roadmap</div>
+          <div class="lstep" id="ls4">✦ Generating potential visualization</div>
+        </div>
+      </div>
+      <div class="results" id="resultsWrap">
+        <div class="rl">Potential Visualization</div>
+        <div id="nowSide" style="border-radius:16px;overflow:hidden;margin-bottom:10px;background:var(--s2);min-height:220px;display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--muted)">📸</div>
+        <div id="potContent" style="border-radius:16px;margin-bottom:16px;background:linear-gradient(145deg,#111111,#1A1A1A);border:1px solid #DDDDDD22;padding:20px;text-align:center;position:relative;overflow:hidden">
+          <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#DDDDDD15,transparent 65%);pointer-events:none"></div>
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#DDDDDD;text-transform:uppercase;margin-bottom:8px;position:relative">✦ Your Potential</div>
+          <div style="font-size:10px;color:var(--muted);line-height:1.6;position:relative">Upload your photo to unlock your potential score</div>
+        </div>
+        <!-- SCORE ROW -->
+        <div class="score-row" style="margin-bottom:16px">
+          <svg class="score-ring-svg" viewBox="0 0 64 64">
+            <circle cx="32" cy="32" r="26" fill="none" stroke="#1C1C30" stroke-width="5"/>
+            <circle cx="32" cy="32" r="26" fill="none" stroke="url(#gr2)" stroke-width="5" stroke-linecap="round" stroke-dasharray="163" stroke-dashoffset="60" transform="rotate(-90 32 32)" id="scoreArc"/>
+            <defs><linearGradient id="gr2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#DDDDDD"/><stop offset="100%" stop-color="#BBBBBB"/></linearGradient></defs>
+          </svg>
+          <div>
+            <div class="score-num" id="scoreNum">—</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5" id="scoreDesc">Awaiting analysis...</div>
+          </div>
+        </div>
+        <div class="rl">Your Personalized Roadmap</div>
+        <div id="insightGrid"></div>
+
+      </div>
+    </div>
+
+    <!-- COACH -->
+    <div class="screen" id="tab-coach">
+      <div class="chat-wrap">
+        <div class="quick-chips" id="quickChips">
+          <div class="chip" onclick="sendChip(this)">What should I fix first?</div>
+          <div class="chip" onclick="sendChip(this)">Best morning routine?</div>
+          <div class="chip" onclick="sendChip(this)">How to improve jawline?</div>
+          <div class="chip" onclick="sendChip(this)">Skincare for my skin type?</div>
+        </div>
+        <div class="chat-msgs" id="chatMsgs">
+          <div class="msg ai"><div class="msg-avatar">🤖</div><div class="msg-bubble">Hey! I'm your ASCND coach. Send me a photo and I'll give you specific feedback, or ask me anything about your glow-up journey 💪</div></div>
+        </div>
+        <div id="chatImgPreviewWrap" style="display:none;padding:4px 0">
+          <div style="position:relative;display:inline-block">
+            <img id="chatImgPreview" src="" style="width:80px;height:80px;object-fit:cover;border-radius:10px;display:block;border:1px solid var(--border2)">
+            <button onclick="removeChatImg()" style="position:absolute;top:-6px;right:-6px;width:18px;height:18px;background:#EF4444;border-radius:50%;border:none;color:#fff;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <label class="chat-attach-btn">📎<input type="file" class="chat-attach-input" id="chatImgInput" accept="image/*"></label>
+          <input class="chat-input" id="chatInput" placeholder="Ask your coach anything..." maxlength="200">
+          <button class="chat-send" id="chatSend" onclick="sendChatMessage()">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACE SCAN -->
+      <div class="scan-viewport" id="scanViewport">
+        <video class="scan-video" id="scanVideo" autoplay playsinline muted></video>
+        <canvas class="scan-canvas" id="scanCanvas"></canvas>
+        <img class="scan-frozen" id="scanFrozen" alt="scan">
+        <div class="scan-reticle" id="scanReticle">
+          <div class="scan-corner tl"></div><div class="scan-corner tr"></div>
+          <div class="scan-corner bl"></div><div class="scan-corner br"></div>
+          <div class="scan-hline"></div>
+        </div>
+        <div class="scan-locked-overlay" id="scanLockedOverlay">
+          <div style="font-size:44px;margin-bottom:12px">🔬</div>
+          <div style="font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px">AI Face Scanner</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px">Live facial analysis with voice coaching is a Premium feature.</div>
+          <button class="limit-upgrade-btn" onclick="openPaywall('premium')">👑 Unlock Face Scanner</button>
+        </div>
+      </div>
+      <div class="scan-controls" id="scanControls">
+        <button class="scan-btn scan-btn-side" onclick="flipCamera()">🔄</button>
+        <button class="scan-btn scan-btn-main" id="scanShootBtn" onclick="takeScan()" disabled>🔬</button>
+        <button class="scan-btn scan-btn-side" id="scanVoiceToggle" onclick="toggleVoice()">🔊</button>
+      </div>
+      <div class="scan-status" id="scanStatus">Tap 🔬 to scan your face</div>
+      <div class="scan-results" id="scanResults"></div>
+    </div>
+
+    <!-- ROUTINE -->
+    <div class="screen" id="tab-routine">
+      <div class="glow-card">
+        <div class="big-num" id="glowScore">72</div>
+        <div style="color:var(--muted);font-size:11px;margin-top:3px;letter-spacing:.5px">GLOW-UP SCORE™</div>
+      </div>
+      <div class="level-card">
+        <div class="level-row">
+          <div class="level-icon" id="routineLevelIcon">🚀</div>
+          <div style="flex:1"><div style="font-family:'Clash Display',sans-serif;font-size:16px;font-weight:600" id="routineLevelName">Ascending</div><div style="font-size:11px;color:var(--muted);margin-top:1px" id="routineLevelSub">Level 4</div></div>
+        </div>
+        <div class="xp-track"><div class="xp-track-fill" id="routineXpFill" style="width:68%"></div></div>
+        <div class="xp-track-label"><span>Level 4</span><span id="xpToNext">160 XP to Level 5</span></div>
+      </div>
+      <div class="sec-title">Score Breakdown</div>
+      <div style="margin-bottom:16px">
+        <div class="bar-row"><div class="bar-lbl">Skincare</div><div class="bar-track"><div class="bar-fill" style="width:80%;background:#888888"></div></div><div class="bar-v">80</div></div>
+        <div class="bar-row"><div class="bar-lbl">Fitness</div><div class="bar-track"><div class="bar-fill" style="width:65%;background:#666666"></div></div><div class="bar-v">65</div></div>
+        <div class="bar-row"><div class="bar-lbl">Hair</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:#777777"></div></div><div class="bar-v">70</div></div>
+        <div class="bar-row"><div class="bar-lbl">Style</div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#555555"></div></div><div class="bar-v">60</div></div>
+        <div class="bar-row"><div class="bar-lbl">Sleep</div><div class="bar-track"><div class="bar-fill" style="width:75%;background:#999999"></div></div><div class="bar-v">75</div></div>
+      </div>
+      <div class="sec-title">Today's Habits</div>
+      <div id="habitList"></div>
+
+        <button class="freeze-btn" id="freezeBtn" onclick="useFreeze()">Use Freeze</button>
+      </div>
+
+
+
+
+    </div>
+
+    <!-- SETTINGS -->
+
+      <div class="settings-section">
+        <div class="sec-title">Premium</div>
+        <div class="settings-row" onclick="openPaywall('settings')">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:linear-gradient(135deg,#F59E0B22,#DDDDDD22)">👑</div><div><div class="settings-row-title">Subscription</div><div class="settings-row-sub" id="subscriptionStatus">Free plan · 3-day trial available</div></div></div>
+          <div style="font-size:12px;color:#CCCCCC;font-weight:600">→</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="sec-title">Referral</div>
+        <div class="referral-card">
+          <div style="font-size:13px;color:var(--muted)">Share your code · Get 1 week free</div>
+          <div class="referral-code" id="referralCode">ASCND-XXX</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:8px">Each friend who signs up = 1 free week for you</div>
+          <button class="copy-code-btn" onclick="copyReferral()">📋 Copy Code</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px">
+            <button class="social-btn social-wa" onclick="shareReferralWhatsApp()" style="font-size:10px">💬 WA</button>
+            <button class="social-btn social-tt" onclick="shareReferralTikTok()" style="font-size:10px">🎵 TT</button>
+            <button class="social-btn social-ig" onclick="shareReferralIG()" style="font-size:10px">📸 IG</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="sec-title">Notifications</div>
+        <div class="settings-row">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#F59E0B15">🔔</div><div><div class="settings-row-title">Daily Habit Reminder</div><div class="settings-row-sub">Get reminded to complete your habits</div></div></div>
+          <button class="toggle on" id="notifToggle" onclick="toggleNotif(this)"><div class="toggle-knob"></div></button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#DDDDDD15">📊</div><div><div class="settings-row-title">Weekly Report</div><div class="settings-row-sub">Sunday summary of your progress</div></div></div>
+          <button class="toggle on" id="weeklyToggle" onclick="toggleNotif(this)"><div class="toggle-knob"></div></button>
+        </div>
+        <div class="settings-row">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#A855F715">🔥</div><div><div class="settings-row-title">Streak Alerts</div><div class="settings-row-sub">Never lose your streak</div></div></div>
+          <button class="toggle on" id="streakToggle" onclick="toggleNotif(this)"><div class="toggle-knob"></div></button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="sec-title">Preferences</div>
+        <div class="settings-row" onclick="resetOnboarding()">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#BBBBBB15">🎯</div><div><div class="settings-row-title">Redo Quiz</div><div class="settings-row-sub">Update your goals and skin type</div></div></div>
+          <div style="font-size:12px;color:var(--muted)">→</div>
+        </div>
+        <div class="settings-row" onclick="exportPDF()">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#10B98115">📄</div><div><div class="settings-row-title">Export Routine PDF</div><div class="settings-row-sub">Download your personalized routine</div></div></div>
+          <div style="font-size:12px;color:var(--muted)">→</div>
+        </div>
+        <div class="settings-row" onclick="requestNotificationPermission()">
+          <div class="settings-row-left"><div class="settings-row-icon" style="background:#F59E0B15">📱</div><div><div class="settings-row-title">Enable Push Notifications</div><div class="settings-row-sub" id="notifPermStatus">Tap to enable</div></div></div>
+          <div style="font-size:12px;color:var(--muted)">→</div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="sec-title">Data</div>
+        <button class="danger-btn" onclick="clearVault()">🗑 Clear Photo Vault</button>
+        <button class="danger-btn" onclick="resetApp()">⚠️ Reset All Data</button>
+      </div>
+
+      <div style="text-align:center;padding:10px 0 6px">
+        <div style="font-size:11px;color:var(--muted)">ASCND v2.0 · Built with ❤️</div>
+        <div style="font-size:10px;color:var(--s4);margin-top:4px">For real payments, integrate Stripe or RevenueCat</div>
+      </div>
+    </div>
+
+  </div>
+
+<!-- PAYWALL -->
+<div class="paywall-overlay" id="paywallOverlay" onclick="handlePaywallBgClick(event)">
+  <div class="paywall-sheet">
+    <div class="pw-handle"></div>
+    <div class="pw-crown">👑</div>
+    <div class="pw-title">Go <span>Premium</span></div>
+    <div class="pw-sub" id="pwSubText">Unlock the full ASCND experience.</div>
+    <div class="pw-trial-badge">✦ 3-Day Free Trial — No charge until day 4</div>
+    <div class="pw-features">
+      <div class="pw-feature"><div class="pw-feat-icon">✨</div><div><div class="pw-feat-title">Unlimited AI Analyses</div><div class="pw-feat-desc">Re-analyze weekly, track facial progress over time</div></div></div>
+      <div class="pw-feature"><div class="pw-feat-icon">🔬</div><div><div class="pw-feat-title">AI Face Scanner + Voice</div><div class="pw-feat-desc">Live facial analysis with voice coaching</div></div></div>
+      <div class="pw-feature"><div class="pw-feat-icon">🤖</div><div><div class="pw-feat-title">Unlimited Coach Messages</div><div class="pw-feat-desc">Ask your AI coach anything, anytime</div></div></div>
+      <div class="pw-feature"><div class="pw-feat-icon">🗄️</div><div><div class="pw-feat-title">Unlimited Vault + Graph</div><div class="pw-feat-desc">Store every photo + score over time chart</div></div></div>
+      <div class="pw-feature"><div class="pw-feat-icon">🧊</div><div><div class="pw-feat-title">Streak Freezes</div><div class="pw-feat-desc">3/month — never lose your streak again</div></div></div>
+      <div class="pw-feature"><div class="pw-feat-icon">🔱</div><div><div class="pw-feat-title">Premium Levels 6–9</div><div class="pw-feat-desc">Unlock Glowing → Godtier</div></div></div>
+    </div>
+    <div class="pw-price-row"><div class="pw-price">$2.99</div><div style="font-size:12px;color:var(--muted);line-height:1.5">per week<br><span style="color:var(--green);font-weight:700">FREE for 3 days</span></div></div>
+    <button class="pw-cta" onclick="startTrial()">Start Free Trial →</button>
+    <button class="pw-dismiss" onclick="closePaywall()">Maybe later</button>
+    <div class="pw-terms">Cancel anytime before day 4 and you won't be charged. $2.99/week after trial.<br><span style="color:var(--muted);font-size:9px">Note: Connect Stripe or RevenueCat for real payments</span></div>
+  </div>
+</div>
+
+<!-- XP POPUP -->
+<div class="xp-popup" id="xpPopup">
+  <div style="font-size:36px;margin-bottom:8px">⚡</div>
+  <div class="xp-popup-num" id="xpPopupNum">+25 XP</div>
+  <div style="font-size:13px;color:var(--muted);margin-top:4px" id="xpPopupLabel">Tip added!</div>
+  <button class="xp-popup-close" onclick="hideXPPopup()">Nice! 🔥</button>
+</div>
+
+<!-- NAV -->
+<div class="bnav" id="mainNav" style="display:none">
+  <button class="nbtn active" data-tab="glowup"><span class="ni">✨</span><span class="nl">AI</span></button>
+  <button class="nbtn" data-tab="coach"><span class="ni">🤖</span><span class="nl">Coach</span></button>
+  <button class="nbtn" data-tab="routine"><span class="ni">📊</span><span class="nl">Routine</span></button>
+  <button class="nbtn" data-tab="swipe"><span class="ni">✦</span><span class="nl">Tips</span></button>
+</div>
+
+<script>
+// ══ STORAGE KEYS ══
+const KEYS={premium:'ascnd_premium_v1',vault:'ascnd_vault_v1',profile:'ascnd_profile_v1',settings:'ascnd_settings_v1',onboard:'ascnd_onboard_v1'};
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
+const lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){console.warn('Storage full')}};
+
+// ══ IMAGE COMPRESSION ══
+function compressImage(file,maxPx=800,q=0.78){
+  return new Promise(res=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      let w=img.width,h=img.height;
+      if(w>maxPx||h>maxPx){const r=Math.min(maxPx/w,maxPx/h);w=Math.round(w*r);h=Math.round(h*r);}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',q));
+    };img.src=url;
+  });
+}
+
+
+// ══ CLAUDE AI ENGINE ══
+const CLAUDE_KEY = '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';
+const CLAUDE_URL = 'https://bilalamin1980--02bda376202c11f194a842dde27851f2.web.val.run';
+
+async function callClaude(messages, maxTokens=1200) {
+  const res = await fetch(CLAUDE_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: maxTokens,
+      messages
+    })
+  });
+  if(!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || 'API error ' + res.status);
+  }
+  const data = await res.json();
+  return data.content.map(c=>c.text||'').join('');
+}
+
+async function callClaudeChat(messages, maxTokens=300) {
+  const COACH_SYSTEM = `You are an expert looksmaxxing and personal improvement coach for the ASCND app. You give highly specific, detailed, actionable advice about skincare, grooming, hair care, fitness for facial aesthetics, style, sleep, and nutrition. When analyzing photos, identify exact conditions, name specific ingredients and products, give biological explanations, provide realistic timelines, and prioritize by impact. Never give generic advice. Be direct, motivating, and use occasional emojis. Max 140 words.`;
+  const res = await fetch(CLAUDE_URL, {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-haiku-4-5-20251001',
+      max_tokens: maxTokens,
+      system: COACH_SYSTEM,
+      messages: messages.map(m=>({
+        role: m.role==='model'?'assistant':m.role,
+        content: typeof m.content==='string' ? m.content :
+          m.content.map(p=>p.text?{type:'text',text:p.text}:
+            p.inlineData?{type:'image',source:{type:'base64',media_type:p.inlineData.mimeType,data:p.inlineData.data}}:p)
+      }))
+    })
+  });
+  if(!res.ok) {
+    const err = await res.json();
+    throw new Error(err.error?.message || 'API error ' + res.status);
+  }
+  const data = await res.json();
+  return data.content.map(c=>c.text||'').join('');
+}
+
+// ══ PREMIUM ══
+const FREE_LIMITS={analysis:3,coach:5,vault:5};
+function premiumGet(){const p=ls(KEYS.premium)||{status:'free',trialUsed:false,freezes:0,analysisCount:0,coachCount:0};if(p.status==='trial'&&p.trialEnd&&Date.now()>p.trialEnd){p.status='expired';lss(KEYS.premium,p);}return p;}
+function isPremium(){const s=premiumGet().status;return s==='trial'||s==='premium';}
+function checkLimit(type){if(isPremium())return true;const p=premiumGet();if(type==='analysis'&&(p.analysisCount||0)>=FREE_LIMITS.analysis)return false;if(type==='coach'&&(p.coachCount||0)>=FREE_LIMITS.coach)return false;if(type==='vault'&&vaultLoad().length>=FREE_LIMITS.vault)return false;return true;}
+function incUsage(type){const p=premiumGet();if(type==='analysis')p.analysisCount=(p.analysisCount||0)+1;if(type==='coach')p.coachCount=(p.coachCount||0)+1;lss(KEYS.premium,p);}
+function startTrial(){const p=premiumGet();p.status='trial';p.trialStart=Date.now();p.trialEnd=Date.now()+(3*24*60*60*1000);p.trialUsed=true;p.freezes=3;lss(KEYS.premium,p);closePaywall();updatePremiumUI();gainXP(100,'Premium trial started! 👑');showGlobalToast('👑 3-day trial activated!',true);}
+function openPaywall(ctx){const msgs={analysis:"You've used your 3 free analyses. Premium = unlimited.",coach:"You've used your 5 free coach messages. Premium = unlimited.",vault:"Free vault full (5 photos). Premium = unlimited storage.",graph:"Progress graph is Premium only.",scan:"AI Face Scanner is a Premium feature.",levels:"Levels 6–9 are Premium only."};document.getElementById('pwSubText').textContent=msgs[ctx]||"Unlock the full ASCND experience.";document.getElementById('paywallOverlay').classList.add('open');}
+function closePaywall(){document.getElementById('paywallOverlay').classList.remove('open');}
+function handlePaywallBgClick(e){if(e.target===document.getElementById('paywallOverlay'))closePaywall();}
+function updatePremiumUI(){
+  const p=premiumGet();const banner=document.getElementById('trialBanner');
+  const subStatus=document.getElementById('subscriptionStatus');
+  banner.classList.add('show');
+  if(p.status==='trial'){const d=Math.ceil((p.trialEnd-Date.now())/(1000*60*60*24));document.getElementById('trialBannerText').textContent=`Trial: ${d} day${d===1?'':'s'} left`;document.getElementById('trialBannerSub').textContent='Then $2.99/week · Cancel anytime';if(subStatus)subStatus.textContent=`Premium trial · ${d} days left`;}
+  else if(p.status==='premium'){document.getElementById('trialBannerText').textContent='Premium Active 👑';document.getElementById('trialBannerSub').textContent='$2.99/week · Thank you!';if(subStatus)subStatus.textContent='Premium active · $2.99/week';}
+  else if(p.status==='expired'){document.getElementById('trialBannerText').textContent='Trial Expired — Upgrade';document.getElementById('trialBannerSub').textContent='$2.99/week · Reactivate now';if(subStatus)subStatus.textContent='Trial expired · Upgrade to continue';}
+  else{document.getElementById('trialBannerText').textContent='3-Day Free Trial Available';document.getElementById('trialBannerSub').textContent='Try Premium free · No card needed';if(subStatus)subStatus.textContent='Free plan · 3-day trial available';}
+  updateFreezeUI();renderGraph();
+}
+
+// ══ VAULT ══
+function vaultLoad(){try{return JSON.parse(localStorage.getItem(KEYS.vault)||'[]')}catch{return[];}}
+function vaultSave(v){try{localStorage.setItem(KEYS.vault,JSON.stringify(v));updateVaultStorage();}catch{alert('Storage full! Delete vault entries.');}}
+function vaultAdd(e){if(!checkLimit('vault')){openPaywall('premium');return false;}const v=vaultLoad();v.unshift(e);vaultSave(v);return true;}
+function updateVaultStorage(){try{const used=new Blob([localStorage.getItem(KEYS.vault)||'']).size,max=4*1024*1024,kb=Math.round(used/1024),pct=Math.min(100,Math.round(used/max*100));const el=document.getElementById('vaultStorageVal');if(el)el.textContent=`${kb} KB / ~4 MB`;const fill=document.getElementById('vaultStorageFill');if(fill){fill.style.width=pct+'%';fill.style.background=pct>80?'var(--red)':pct>60?'var(--amber)':'var(--grad)';}}catch{}}
+let activeVaultIdx=null;
+function renderVault(){
+  updateVaultStorage();const entries=vaultLoad();const grid=document.getElementById('vaultGrid');if(!grid)return;
+  const premium=isPremium();
+  let header=!premium?`<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;grid-column:1/-1;background:var(--s2);border:1px solid #F59E0B22;border-radius:12px;padding:10px 12px"><span style="font-size:18px">🗄️</span><div style="flex:1"><div style="font-size:11px;font-weight:700;color:#CCCCCC">${entries.length} / ${FREE_LIMITS.vault} photos</div><div style="font-size:10px;color:var(--muted)">${Math.max(0,FREE_LIMITS.vault-entries.length)} slots left</div></div><button class="trial-banner-btn" onclick="openPaywall('premium')">Upgrade</button></div>`:'';
+  if(!entries.length){grid.innerHTML=header+'<div class="vault-empty">🗄️<br>Your vault is empty.<br>Analyze a photo to start.</div>';return;}
+  grid.innerHTML=header+entries.map((e,i)=>`<div class="vault-card" onclick="openVaultDetail(${i})">${e.img?`<img class="vault-thumb" src="${e.img}" loading="lazy">`:`<div class="vault-thumb-placeholder">📸</div>`}<div class="vault-info"><div class="vault-date">${e.date}</div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px"><div class="vault-score">${e.score||'—'}</div><div class="vault-source ${e.source||'manual'}">${e.source==='glowup'?'AI':e.source==='coach'?'Coach':'Manual'}</div></div><div class="vault-summary">${e.summary||'No summary.'}</div><div class="vault-tags">${(e.tags||[]).map(t=>`<span class="vault-tag">#${t}</span>`).join('')}</div></div></div>`).join('');
+}
+window.openVaultDetail=function(idx){const entries=vaultLoad();const e=entries[idx];if(!e)return;activeVaultIdx=idx;document.getElementById('vdImg').src=e.img||'';document.getElementById('vdImg').style.display=e.img?'block':'none';document.getElementById('vdDate').textContent=e.date;document.getElementById('vdScore').textContent=e.score||'—';document.getElementById('vdSourceBadge').innerHTML=`<div class="vault-source ${e.source||'manual'}" style="font-size:10px;padding:3px 8px">${e.source==='glowup'?'AI Analysis':e.source==='coach'?'Coach':'Manual'}</div>`;document.getElementById('vdSummary').textContent=e.summary||'No summary.';document.getElementById('vdTagInput').value='';renderDetailTags(e.tags||[]);document.getElementById('vaultDetailOverlay').classList.add('open');};
+function renderDetailTags(t){document.getElementById('vdTags').innerHTML=t.map((tag,i)=>`<span class="vault-tag" style="cursor:pointer" onclick="removeVaultTag(${i})">#${tag} ✕</span>`).join('');}
+window.closeVaultDetail=function(e){if(e&&e.target!==document.getElementById('vaultDetailOverlay'))return;document.getElementById('vaultDetailOverlay').classList.remove('open');activeVaultIdx=null;};
+window.addVaultTag=function(){if(activeVaultIdx===null)return;const input=document.getElementById('vdTagInput');const tag=input.value.trim().replace(/[^a-zA-Z0-9]/g,'');if(!tag)return;const entries=vaultLoad();entries[activeVaultIdx].tags=entries[activeVaultIdx].tags||[];if(!entries[activeVaultIdx].tags.includes(tag)){entries[activeVaultIdx].tags.push(tag);vaultSave(entries);renderDetailTags(entries[activeVaultIdx].tags);renderVault();}input.value='';};
+window.removeVaultTag=function(ti){if(activeVaultIdx===null)return;const entries=vaultLoad();entries[activeVaultIdx].tags.splice(ti,1);vaultSave(entries);renderDetailTags(entries[activeVaultIdx].tags);renderVault();};
+window.deleteVaultEntry=function(){if(activeVaultIdx===null)return;if(!confirm('Delete this photo?'))return;const entries=vaultLoad();entries.splice(activeVaultIdx,1);vaultSave(entries);renderVault();document.getElementById('vaultDetailOverlay').classList.remove('open');activeVaultIdx=null;};
+
+// ══ STATE ══
+const STATE={xp:340,streak:7,score:72,saved:[],progressEntries:[],chatHistory:[],userImgBase64:null,progImgBase64:null,lastAIResult:null,
+  habits:[{icon:"🧴",name:"Skincare Routine",time:"AM + PM · 5 min",xp:15,done:false,bg:"#DDDDDD15"},{icon:"💊",name:"Supplements",time:"AM · 1 min",xp:10,done:false,bg:"#FFB34715"},{icon:"🌿",name:"Scalp Massage",time:"AM · 5 min",xp:10,done:false,bg:"#10B98115"},{icon:"🏋️",name:"Neck Training",time:"Any · 10 min",xp:20,done:false,bg:"#BBBBBB15"},{icon:"🛡️",name:"Apply SPF",time:"AM · 1 min",xp:10,done:false,bg:"#22D3EE15"}],
+  achievements:[{icon:'🔥',name:'7-Day Streak',desc:'7 days straight',unlocked:true},{icon:'💧',name:'Hydration God',desc:'Log water 30 days',unlocked:true},{icon:'🧴',name:'SPF Devotee',desc:'Apply SPF 14 days',unlocked:true},{icon:'⚡',name:'XP Grinder',desc:'Earn 300 XP',unlocked:true},{icon:'🏋️',name:'Jaw Era',desc:'Neck training 10x',unlocked:false},{icon:'📸',name:'Progress Tracker',desc:'Add 4 progress photos',unlocked:false},{icon:'🤖',name:"Coach's Pet",desc:'Chat 10 times',unlocked:false},{icon:'👑',name:'Level 5',desc:'Reach Level 5',unlocked:false},{icon:'🔱',name:'Godtier',desc:'Premium: Level 9',unlocked:false,premiumOnly:true},{icon:'🧊',name:'Ice Cold',desc:'Use 10 freezes',unlocked:false,premiumOnly:true}]};
+
+const LEVELS=[{min:0,name:'Raw Material',icon:'🌱',premium:false},{min:200,name:'Rising',icon:'⚡',premium:false},{min:500,name:'Chiseled',icon:'💪',premium:false},{min:1000,name:'Ascending',icon:'🚀',premium:false},{min:1800,name:'Unlocked',icon:'✨',premium:false},{min:3000,name:'Glowing',icon:'🌟',premium:true},{min:5000,name:'Ascended',icon:'💎',premium:true},{min:8000,name:'Elite',icon:'👑',premium:true},{min:12000,name:'Godtier',icon:'🔱',premium:true}];
+function getLevel(xp){const pm=isPremium();let l={level:1,name:'Raw Material',icon:'🌱',nextXP:200,minXP:0,locked:false};for(let i=LEVELS.length-1;i>=0;i--){if(xp>=LEVELS[i].min){if(LEVELS[i].premium&&!pm){l={level:5,name:'Unlocked',icon:'✨',nextXP:3000,minXP:1800,locked:true};return l;}l.level=i+1;l.name=LEVELS[i].name;l.icon=LEVELS[i].icon;l.nextXP=LEVELS[i+1]?LEVELS[i+1].min:99999;l.minXP=LEVELS[i].min;break;}}return l;}
+function updateXPUI(){
+  const lv=getLevel(STATE.xp);
+  ['xpCount'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=STATE.xp;});
+  const lb=document.getElementById('levelBadge');if(lb){lb.textContent=lv.locked?'🔒':lv.icon;lb.style.background=lv.locked?'var(--s2)':'var(--grad)';}
+  const ll=document.getElementById('levelLabel');if(ll)ll.textContent=lv.locked?'LVL 5 MAX (FREE)':`LVL ${lv.level} · ${lv.name.toUpperCase()}`;
+  const xl=document.getElementById('xpLabel');if(xl)xl.textContent=lv.locked?'PREMIUM to level up':`${STATE.xp} / ${lv.nextXP} XP`;
+  const pct=lv.locked?100:Math.min(100,Math.round(((STATE.xp-lv.minXP)/(lv.nextXP-lv.minXP))*100));
+  const xbf=document.getElementById('xpBarFill');if(xbf){xbf.style.width=pct+'%';xbf.style.background=lv.locked?'var(--red)':'';}
+  const rli=document.getElementById('routineLevelIcon');if(rli)rli.textContent=lv.locked?'🔒':lv.icon;
+  const rln=document.getElementById('routineLevelName');if(rln)rln.textContent=lv.name;
+  const rls=document.getElementById('routineLevelSub');if(rls)rls.innerHTML=lv.locked?`<span style="color:var(--rose2);cursor:pointer" onclick="openPaywall('premium')">👑 Upgrade for Level 6+</span>`:`Level ${lv.level} · <span style="color:#CCCCCC">${STATE.xp} / ${lv.nextXP} XP</span>`;
+  const rxf=document.getElementById('routineXpFill');if(rxf)rxf.style.width=pct+'%';
+  const xtn=document.getElementById('xpToNext');if(xtn)xtn.textContent=lv.locked?'Premium unlocks Level 6–9':`${lv.nextXP-STATE.xp} XP to Level ${lv.level+1}`;
+  const sc=document.getElementById('sc-level');if(sc)sc.textContent=`Level ${lv.level} · ${lv.name}`;
+  const ss=document.getElementById('sc-score');if(ss)ss.textContent=STATE.score;
+  const ts=document.getElementById('tt-score');if(ts)ts.textContent=STATE.score;
+  const sc2=document.getElementById('streakCount');if(sc2)sc2.textContent=STATE.streak;
+}
+function gainXP(amt,lbl){STATE.xp+=amt;updateXPUI();const p=document.getElementById('xpPopupNum');if(p)p.textContent=`+${amt} XP`;const pl=document.getElementById('xpPopupLabel');if(pl)pl.textContent=lbl;const pp=document.getElementById('xpPopup');if(pp){pp.classList.add('show');setTimeout(()=>pp.classList.remove('show'),2200);}}
+function showXPPopup(){const lv=getLevel(STATE.xp);const p=document.getElementById('xpPopupNum');if(p)p.textContent=`${STATE.xp} XP`;const pl=document.getElementById('xpPopupLabel');if(pl)pl.textContent=`Level ${lv.level}: ${lv.name}`;const pp=document.getElementById('xpPopup');if(pp)pp.classList.add('show');}
+function hideXPPopup(){const p=document.getElementById('xpPopup');if(p)p.classList.remove('show');}
+function showGlobalToast(msg,gold){const t=document.getElementById('swipeToast');if(!t)return;t.querySelector('strong').textContent=msg;t.querySelector('strong').parentElement.style.color=gold?'var(--gold)':'var(--green)';t.querySelector('div').style.background=gold?'var(--gold)':'var(--green)';t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+// ══ ONBOARDING ══
+const OB={step:0,goal:null,skin:null,concern:null};
+const obDots=()=>{document.querySelectorAll('.onboard-dot').forEach((d,i)=>{d.classList.toggle('active',i===OB.step);d.style.width=i===OB.step?'20px':'6px';});};
+window.obSelect=function(el,type,val){document.querySelectorAll(`[onclick*="obSelect"][onclick*="'${type}'"]`).forEach(o=>o.classList.remove('selected'));el.classList.add('selected');OB[type]=val;};
+window.obNext=function(){OB.step++;document.querySelectorAll('.onboard-step').forEach((s,i)=>s.classList.toggle('active',i===OB.step));obDots();};
+window.obSkip=function(){lss(KEYS.onboard,{done:true,goal:'overall',skin:'normal',concern:'acne'});showApp();};
+window.obFinish=function(){lss(KEYS.onboard,{done:true,goal:OB.goal||'overall',skin:OB.skin||'normal',concern:OB.concern||'acne'});showApp();gainXP(50,'Profile set up! +50 XP');setTimeout(()=>openPaywall('welcome'),1200);};
+function showApp(){document.getElementById('onboardOverlay').classList.add('hidden');document.getElementById('mainApp').style.display='flex';document.getElementById('mainNav').style.display='flex';updateXPUI();updatePremiumUI();initCards();renderHabits();renderAchievements('achGrid');updateVaultStorage();renderWeeklyReport();loadProfile();}
+window.resetOnboarding=function(){lss(KEYS.onboard,null);location.reload();};
+
+// ══ SWIPE ══
+const tips=[
+  {emoji:"🧴",cat:"Skincare",cc:"#DDDDDD",title:"Double Cleanse Every Night",desc:"Oil cleanser first to dissolve SPF, then water-based to clean skin. Non-negotiable for clear pores.",tags:["skincare","routine"],xp:25},
+  {emoji:"💧",cat:"Hydration",cc:"#22D3EE",title:"Drink 3L Water Daily",desc:"Plumps skin cells, reduces dark circles, delivers natural inner glow. Track with a marked bottle.",tags:["health","daily"],xp:15},
+  {emoji:"🛡️",cat:"Skincare",cc:"#DDDDDD",title:"SPF 50 Every Morning",desc:"UV is the #1 cause of premature aging. Even indoors. SPF is the single most effective anti-aging product.",tags:["must-have","daily"],xp:20},
+  {emoji:"💤",cat:"Recovery",cc:"#BBBBBB",title:"8 Hours of Beauty Sleep",desc:"Collagen peaks while you sleep. Silk pillowcase reduces friction. Elevate head to depuff by morning.",tags:["sleep","recovery"],xp:20},
+  {emoji:"🏋️",cat:"Fitness",cc:"#FFB347",title:"Neck Training for Jaw Definition",desc:"Neck curls + lateral raises 3x/week sharpen your jawline and fix forward-head posture.",tags:["fitness","jawline"],xp:30},
+  {emoji:"🌿",cat:"Hair",cc:"#10B981",title:"Scalp Massage with Rosemary Oil",desc:"5 minutes daily. Clinical studies show measurable hair thickness increase over 24 weeks.",tags:["hair","growth"],xp:20},
+  {emoji:"🍋",cat:"Nutrition",cc:"#FFB347",title:"Vitamin C Serum Every Morning",desc:"Layer 15% L-ascorbic acid under SPF. Brightens, fades hyperpigmentation, boosts collagen.",tags:["skincare","brightening"],xp:25},
+  {emoji:"🧊",cat:"Skincare",cc:"#DDDDDD",title:"Ice Roller Every Morning",desc:"2 minutes post-cleanse. Reduces puffiness, tightens pores, wakes up your face better than coffee.",tags:["morning","depuff"],xp:15},
+  {emoji:"👁️",cat:"Eyes",cc:"#22D3EE",title:"Caffeine Eye Cream + Gua Sha",desc:"Apply caffeine eye cream then 10 gua sha strokes outward to drain under-eye fluid.",tags:["eyes","anti-aging"],xp:20},
+  {emoji:"🦷",cat:"Style",cc:"#BBBBBB",title:"Teeth Whitening Routine",desc:"2-3x weekly strips + whitening toothpaste daily. Highest-ROI improvement to overall attractiveness.",tags:["style","smile"],xp:15},
+];
+let curIdx=0;
+function renderCard(el,idx){if(!el)return;if(idx>=tips.length*3){el.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--muted);gap:10px"><div style="font-size:44px">✨</div><div style="font-family:'Clash Display',sans-serif;font-size:15px">All caught up!</div></div>`;return;}const t=tips[idx%tips.length];el.innerHTML=`<div class="vote-ol nope">SKIP</div><div class="vote-ol yep">ADD</div><div class="card-xp">+${t.xp} XP</div><div class="card-emoji-bg">${t.emoji}<div class="card-go"></div></div><div class="card-body"><div class="card-cat" style="color:${t.cc}">${t.cat}</div><div class="card-title">${t.title}</div><div class="card-desc">${t.desc}</div><div class="card-tags">${t.tags.map(tg=>`<span class="ctag">#${tg}</span>`).join('')}</div></div>`;}
+function initCards(){renderCard(document.getElementById('card0'),curIdx);renderCard(document.getElementById('card1'),curIdx+1);renderCard(document.getElementById('card2'),curIdx+2);}
+function swipe(dir){const f=document.getElementById('card0'),m=document.getElementById('card1'),b=document.getElementById('card2');if(!f)return;const tip=tips[curIdx%tips.length];if(dir==='right'){if(!STATE.saved.find(s=>s.title===tip.title))STATE.saved.push(tip);gainXP(tip.xp,'Tip added!');STATE.score=Math.min(99,STATE.score+1);const gs=document.getElementById('glowScore');if(gs)gs.textContent=STATE.score;}f.classList.add(dir==='right'?'fly-right':'fly-left');setTimeout(()=>{curIdx++;f.className='tip-card back2';f.style.transform='';f.style.opacity='';m.className='tip-card front';b.className='tip-card back';m.id='card0';b.id='card1';f.id='card2';renderCard(document.getElementById('card2'),curIdx+2);},380);}
+let sx=0,drag=false,cx=0;
+const cs=document.getElementById('cardStack');
+if(cs){cs.addEventListener('mousedown',e=>{sx=e.clientX;drag=true;const f=document.getElementById('card0');if(f)f.style.transition='none';});document.addEventListener('mousemove',e=>{if(!drag)return;cx=e.clientX-sx;const f=document.getElementById('card0');if(!f)return;f.style.transform=`translateX(${cx}px) rotate(${cx*.07}deg)`;const nl=f.querySelector('.nope'),yl=f.querySelector('.yep');if(nl)nl.style.opacity=Math.max(0,Math.min(1,-cx/70));if(yl)yl.style.opacity=Math.max(0,Math.min(1,cx/70));});document.addEventListener('mouseup',()=>{if(!drag)return;drag=false;if(cx>80)swipe('right');else if(cx<-80)swipe('left');else{const f=document.getElementById('card0');if(f){f.style.transition='transform .3s';f.style.transform='';const nl=f.querySelector('.nope'),yl=f.querySelector('.yep');if(nl)nl.style.opacity=0;if(yl)yl.style.opacity=0;}}cx=0;});let tsx=0;cs.addEventListener('touchstart',e=>{tsx=e.touches[0].clientX;const f=document.getElementById('card0');if(f)f.style.transition='none';},{passive:true});cs.addEventListener('touchmove',e=>{cx=e.touches[0].clientX-tsx;const f=document.getElementById('card0');if(!f)return;f.style.transform=`translateX(${cx}px) rotate(${cx*.07}deg)`;const nl=f.querySelector('.nope'),yl=f.querySelector('.yep');if(nl)nl.style.opacity=Math.max(0,Math.min(1,-cx/70));if(yl)yl.style.opacity=Math.max(0,Math.min(1,cx/70));},{passive:true});cs.addEventListener('touchend',()=>{if(cx>60)swipe('right');else if(cx<-60)swipe('left');else{const f=document.getElementById('card0');if(f){f.style.transition='transform .3s';f.style.transform='';}}cx=0;});}
+const bs=document.getElementById('btnSave'),bsk=document.getElementById('btnSkip'),bb=document.getElementById('btnBoost');
+if(bs)bs.addEventListener('click',()=>swipe('right'));
+if(bsk)bsk.addEventListener('click',()=>swipe('left'));
+if(bb)bb.addEventListener('click',()=>{const f=document.getElementById('card0');if(f){f.style.transition='transform .2s';f.style.transform='scale(1.04) rotate(2deg)';setTimeout(()=>f.style.transform='',280);}gainXP(5,'Boost!');});
+
+// ══ AI GLOW-UP ══
+document.getElementById('fileInput').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;
+  const comp=await compressImage(file,900,0.8);STATE.userImgBase64=comp.split(',')[1];
+  const pi=document.getElementById('previewImg');pi.src=comp;pi.style.display='block';
+  document.getElementById('uploadPH').style.display='none';document.getElementById('changeBtn').style.display='block';
+  document.getElementById('uploadZone').classList.add('has-img');document.getElementById('analyzeBtn').disabled=false;
+  document.getElementById('resultsWrap').classList.remove('show');
+});
+document.getElementById('analyzeBtn').addEventListener('click',async()=>{
+  // Quick connectivity test
+  console.log('Starting analysis with Claude...');
+  console.log('Key starts with:', CLAUDE_KEY.slice(0,20));
+
+  if(!STATE.userImgBase64)return;if(!checkLimit('analysis')){openPaywall('analysis');return;}
+  document.getElementById('loadWrap').classList.add('show');document.getElementById('resultsWrap').classList.remove('show');document.getElementById('analyzeBtn').disabled=true;
+  const steps=['ls1','ls2','ls3','ls4'];let si=0;
+  const st=setInterval(()=>{if(si>0)document.getElementById(steps[si-1])?.classList.replace('active','done');if(si<steps.length){document.getElementById(steps[si])?.classList.add('active');si++;}else clearInterval(st);},900);
+  try{
+    const glowupPrompt = `You are an elite looksmaxxing AI coach. Analyze this face photo with extreme precision and detail.
+
+CRITICAL RULES:
+- Never give generic advice. Every tip must be specific to what you actually see.
+- Name exact skincare ingredients (e.g. caffeine, retinol, niacinamide, ceramides, peptides)
+- Name specific conditions you observe (e.g. periorbital puffiness, comedonal acne, transepidermal water loss, melasma)
+- Give biological explanations for why something is happening
+- Include realistic timelines (e.g. "visible in 3-4 weeks")
+- Prioritize by actual impact on appearance
+
+Respond ONLY with this exact JSON structure, no markdown, no extra text:
+{"score":<65-95 based on current state>,"scoreLabel":"<3-5 encouraging words describing their current state>","scoreDesc":"<1 specific sentence about their strongest feature and biggest opportunity>","potentialDescription":"<2 vivid sentences painting a picture of exactly how they would look at their maximum potential with consistent effort — be specific about changes>","insights":[{"icon":"<single relevant emoji>","title":"<specific zone or concern e.g. Under-Eye Puffiness, Skin Barrier, Jawline Definition>","text":"<2-3 sentences: (1) exactly what you observe and why it's happening, (2) the specific ingredient/technique/product to fix it, (3) realistic timeline>","impact":"<High Impact|Quick Win|Foundation>"}]}
+
+Provide exactly 5 insights covering different zones. Order them by impact on overall appearance.`;
+
+    const txt = await callClaude([{
+      role:'user',
+      content:[
+        {type:'image',source:{type:'base64',media_type:'image/jpeg',data:STATE.userImgBase64}},
+        {type:'text',text:glowupPrompt}
+      ]
+    }], 1200);
+    clearInterval(st);steps.forEach(s=>{document.getElementById(s)?.classList.remove('active');document.getElementById(s)?.classList.add('done');});
+    const r=JSON.parse(txt.replace(/```json|```/g,'').trim());STATE.lastAIResult=r;
+    await new Promise(res2=>setTimeout(res2,300));document.getElementById('loadWrap').classList.remove('show');
+    showAIResults(r);incUsage('analysis');
+    const summary=r.scoreLabel+' — '+r.insights.slice(0,2).map(i=>i.title).join(', ');
+    vaultAdd({img:'data:image/jpeg;base64,'+STATE.userImgBase64,score:r.score,summary,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),source:'glowup',tags:[]});
+    gainXP(50,'AI analysis complete!');
+    const usage=premiumGet();if(!isPremium()&&(usage.analysisCount||0)>=FREE_LIMITS.analysis)setTimeout(()=>openPaywall('analysis'),1800);
+  }catch(err){clearInterval(st);document.getElementById('loadWrap').classList.remove('show');document.getElementById('analyzeBtn').disabled=false;document.getElementById('resultsWrap').classList.add('show');document.getElementById('insightGrid').innerHTML=`<div style="background:var(--s2);border:1px solid #EF444433;border-radius:14px;padding:14px;font-size:12px;color:var(--muted);line-height:1.7"><div style="color:var(--red);font-weight:700;margin-bottom:5px;font-family:'Clash Display',sans-serif">Error</div>${err.message||'Connection failed. Try again.'}</div>`;}
+});
+function showAIResults(r){
+  document.getElementById('nowSide').innerHTML=`<img src="data:image/jpeg;base64,${STATE.userImgBase64}" style="width:100%;max-height:280px;object-fit:cover;display:block;border-radius:16px">`;
+  const potScore = Math.min(99, r.score + Math.floor(Math.random()*8+10));
+  document.getElementById('potContent').innerHTML=`
+    <div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,#DDDDDD18,transparent 65%);pointer-events:none"></div>
+    <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:#DDDDDD;text-transform:uppercase;margin-bottom:8px;position:relative">✦ Your Potential</div>
+    <div style="font-family:'Clash Display',sans-serif;font-size:64px;font-weight:700;background:linear-gradient(135deg,#DDDDDD,#BBBBBB);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;position:relative">${potScore}</div>
+    <div style="font-size:10px;color:#ffffff44;letter-spacing:1px;margin-top:4px;margin-bottom:16px;position:relative">UNLOCKED SCORE</div>
+    <div style="display:flex;flex-direction:column;gap:8px;width:100%;position:relative">
+      ${r.insights.slice(0,3).map((i,idx)=>`
+        <div style="display:flex;align-items:center;gap:10px;background:#ffffff08;border-radius:10px;padding:8px 12px;border:1px solid #ffffff0A">
+          <span style="font-size:16px">${i.icon}</span>
+          <div style="flex:1;text-align:left">
+            <div style="font-size:11px;font-weight:700;color:#ffffff99">${i.title}</div>
+            <div style="font-size:9px;color:#DDDDDD;font-weight:600;margin-top:1px">${i.impact}</div>
+          </div>
+          <div style="width:6px;height:6px;border-radius:50%;background:#DDDDDD;flex-shrink:0"></div>
+        </div>`).join('')}
+    </div>
+    <div style="margin-top:14px;font-size:11px;color:var(--muted);line-height:1.65;position:relative">${r.potentialDescription}</div>`;
+  const off=163-(163*(r.score/100));const arc=document.getElementById('scoreArc');if(arc)arc.setAttribute('stroke-dashoffset',off);
+  document.getElementById('scoreNum').textContent=r.score;document.getElementById('scoreDesc').innerHTML=`<strong style="color:var(--rose2)">${r.scoreLabel}</strong><br>${r.scoreDesc}`;
+  const ic={'High Impact':'var(--rose)','Quick Win':'var(--green)','Foundation':'var(--cyan)'};
+  document.getElementById('insightGrid').innerHTML=r.insights.map(i=>`<div class="insight-card"><div class="ic-icon">${i.icon}</div><div><div class="ic-title">${i.title}</div><div class="ic-text">${i.text}</div><div class="ic-impact" style="background:${(ic[i.impact]||'var(--violet)')}18;color:${ic[i.impact]||'var(--violet)'}">▲ ${i.impact}</div></div></div>`).join('');
+  document.getElementById('resultsWrap').classList.add('show');document.getElementById('shareResultRow').style.display='flex';
+  STATE.score=Math.max(STATE.score,r.score);const gs=document.getElementById('glowScore');if(gs)gs.textContent=STATE.score;const sc=document.getElementById('sc-score');if(sc)sc.textContent=STATE.score;const ts=document.getElementById('tt-score');if(ts)ts.textContent=STATE.score;
+}
+
+// ══ SHARE RESULTS ══
+window.shareResultWhatsApp=function(){if(!STATE.lastAIResult)return;const r=STATE.lastAIResult;const txt=`✨ My ASCND Face Analysis ✨\n\nScore: ${r.score}/100 — ${r.scoreLabel}\n\n${r.insights.slice(0,3).map(i=>`• ${i.title}: ${i.text.slice(0,60)}...`).join('\n')}\n\nGet your free analysis → ascnd.app`;window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');};
+window.shareResultTikTok=function(){showGlobalToast('📱 Screenshot the TikTok card in the Share tab!',false);switchTab('share');};
+window.shareResultCopy=function(){if(!STATE.lastAIResult)return;const r=STATE.lastAIResult;const txt=`✨ ASCND Face Analysis — Score: ${r.score}/100 (${r.scoreLabel})\n${r.insights.map(i=>`• ${i.title}: ${i.text.slice(0,80)}`).join('\n')}\nascnd.app`;navigator.clipboard?.writeText(txt).then(()=>showGlobalToast('✓ Results copied!',false));};
+
+// ══ PROGRESS ══
+window.toggleAddPhoto=function(){const f=document.getElementById('addPhotoForm');f.style.display=f.style.display==='none'?'block':'none';};
+window.toggleCompare=function(){const s=document.getElementById('compareSection');s.style.display=s.style.display==='none'?'block':'none';if(s.style.display==='block')renderBASlider();};
+document.getElementById('progFileInput').addEventListener('change',async e=>{
+  const file=e.target.files[0];if(!file)return;const comp=await compressImage(file,800,0.75);STATE.progImgBase64=comp;
+  document.getElementById('progUploadZone').innerHTML=`<img src="${comp}" style="width:100%;height:100px;object-fit:cover;border-radius:10px;display:block"><div style="font-size:10px;color:var(--green);margin-top:6px;font-weight:600">✓ Ready</div>`;
+  document.getElementById('saveProgBtn').disabled=false;
+});
+window.saveProgressEntry=function(){
+  const note=document.getElementById('progNote').value||'New entry';
+  const entry={img:STATE.progImgBase64,note,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),score:STATE.score+(STATE.progressEntries.length*3)};
+  STATE.progressEntries.unshift(entry);renderProgress();document.getElementById('addPhotoForm').style.display='none';STATE.progImgBase64=null;gainXP(30,'Progress saved!');document.getElementById('saveProgBtn').disabled=true;
+};
+function renderProgress(){
+  const tl=document.getElementById('progressTimeline');if(!tl)return;
+  if(!STATE.progressEntries.length){tl.innerHTML='<div class="prog-empty">📸<br>No progress photos yet.<br>Track your journey week by week!</div>';return;}
+  tl.innerHTML=STATE.progressEntries.map((e,i)=>{const prev=STATE.progressEntries[i+1];const delta=prev?e.score-prev.score:0;const dHTML=i<STATE.progressEntries.length-1?(delta>0?`<div class="prog-delta up">▲ +${delta}</div>`:`<div class="prog-delta" style="color:var(--muted)">—</div>`):'';return `<div class="prog-entry"><div class="prog-img-wrap">${e.img?`<img class="prog-img" src="${e.img}">`:`<div class="prog-img-placeholder">📸</div>`}</div><div class="prog-info"><div class="prog-date">WEEK ${STATE.progressEntries.length-i} · ${e.date}</div><div class="prog-score">${e.score}</div><div class="prog-note">${e.note}</div>${dHTML}</div></div>`;}).join('');
+}
+
+// Before/After slider
+let baSliderPct=50,baActive=false;
+function renderBASlider(){
+  const cont=document.getElementById('baContainer');if(!cont)return;
+  const entries=STATE.progressEntries;
+  if(entries.length<2){cont.innerHTML='<div class="ba-empty">Add at least 2 progress photos<br>to use the comparison slider.</div>';return;}
+  const newest=entries[0],oldest=entries[entries.length-1];
+  cont.innerHTML=`<div class="ba-container" id="baSlider" style="height:260px"><div class="ba-after"><img src="${newest.img||''}" alt="after" style="width:100%;height:260px;object-fit:cover"></div><div class="ba-before" id="baBefore" style="width:50%"><img src="${oldest.img||''}" alt="before" style="width:100%;height:260px;object-fit:cover"></div><div class="ba-divider" id="baDivider" style="left:50%"><div class="ba-handle">⇄</div></div><div class="ba-label-before">BEFORE</div><div class="ba-label-after">AFTER</div></div>`;
+  const slider=document.getElementById('baSlider'),divider=document.getElementById('baDivider'),before=document.getElementById('baBefore');
+  const move=x=>{const rect=slider.getBoundingClientRect();const pct=Math.max(5,Math.min(95,((x-rect.left)/rect.width)*100));divider.style.left=pct+'%';before.style.width=pct+'%';};
+  slider.addEventListener('mousedown',e=>{baActive=true;move(e.clientX);});document.addEventListener('mousemove',e=>{if(baActive)move(e.clientX);});document.addEventListener('mouseup',()=>baActive=false);
+  slider.addEventListener('touchstart',e=>{baActive=true;move(e.touches[0].clientX);},{passive:true});slider.addEventListener('touchmove',e=>{if(baActive)move(e.touches[0].clientX);},{passive:true});slider.addEventListener('touchend',()=>baActive=false);
+}
+
+// ══ COACH ══
+let pendingChatImg=null;
+document.getElementById('chatImgInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const comp=await compressImage(file,800,0.8);pendingChatImg=comp;document.getElementById('chatImgPreview').src=comp;document.getElementById('chatImgPreviewWrap').style.display='block';e.target.value='';});
+window.removeChatImg=function(){pendingChatImg=null;document.getElementById('chatImgPreviewWrap').style.display='none';document.getElementById('chatImgPreview').src='';};
+const COACH_SYS=`You are an expert looksmaxxing and personal improvement coach. Give specific, actionable, encouraging advice about skincare, grooming, hair, fitness for aesthetics, style, sleep, nutrition. If given a photo, analyze it specifically. Be direct and motivating. Max 130 words.`;
+window.sendChip=function(el){document.getElementById('chatInput').value=el.textContent;sendChatMessage();document.getElementById('quickChips').style.display='none';};
+window.sendChatMessage=async function(){
+  const input=document.getElementById('chatInput');const msg=input.value.trim();const hasImg=!!pendingChatImg;if(!msg&&!hasImg)return;if(!checkLimit('coach')){openPaywall('coach');return;}
+  input.value='';document.getElementById('chatSend').disabled=true;
+  const imgUrl=pendingChatImg;const imgB64=hasImg?pendingChatImg.split(',')[1]:null;
+  const msgs=document.getElementById('chatMsgs');
+  const uDiv=document.createElement('div');uDiv.className='msg user';
+  let uHTML='';if(hasImg)uHTML+=`<img src="${imgUrl}" class="msg-img">`;if(msg)uHTML+=`<div class="msg-bubble">${msg}</div>`;
+  uDiv.innerHTML=uHTML;msgs.appendChild(uDiv);msgs.scrollTop=msgs.scrollHeight;
+  const savedImg=imgUrl;pendingChatImg=null;document.getElementById('chatImgPreviewWrap').style.display='none';document.getElementById('chatImgPreview').src='';
+  const uContent=[];if(hasImg)uContent.push({type:'image',source:{type:'base64',media_type:'image/jpeg',data:imgB64}});uContent.push({type:'text',text:msg||'Please analyze this photo and give me specific looksmaxxing advice.'});
+  STATE.chatHistory.push({role:'user',content:uContent});
+  const tid='t'+Date.now();addTyping(tid);
+  try{
+    const reply=await callClaudeChat(STATE.chatHistory.slice(-8), 300);
+    removeTyping(tid);STATE.chatHistory.push({role:'assistant',content:reply});
+    const aDiv=document.createElement('div');aDiv.className='msg ai';const vbId='vb'+Date.now();
+    aDiv.innerHTML=`<div class="msg-avatar">🤖</div><div><div class="msg-bubble">${reply}</div>${hasImg?`<button class="save-to-vault-btn" id="${vbId}" onclick="saveCoachToVault('${vbId}','${savedImg.replace(/'/g,"\\'")}','${encodeURIComponent(reply.slice(0,100))}')">🗄️ Save to Vault</button>`:''}`;
+    msgs.appendChild(aDiv);msgs.scrollTop=msgs.scrollHeight;
+    incUsage('coach');gainXP(10,'Coach session!');
+    const usage=premiumGet();if(!isPremium()&&(usage.coachCount||0)>=FREE_LIMITS.coach)setTimeout(()=>openPaywall('coach'),1500);
+  }catch{removeTyping(tid);addMsg('ai','Connection error — Connection error — try again 💪');}
+  document.getElementById('chatSend').disabled=false;
+};
+window.saveCoachToVault=function(btnId,img,enc){const btn=document.getElementById(btnId);if(!btn||btn.classList.contains('saved'))return;const added=vaultAdd({img,score:STATE.score,summary:decodeURIComponent(enc),date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),source:'coach',tags:[]});if(added){btn.textContent='✓ Saved!';btn.classList.add('saved');gainXP(5,'Saved to Vault!');}};
+function addMsg(role,text){const msgs=document.getElementById('chatMsgs');const div=document.createElement('div');div.className=`msg ${role}`;div.innerHTML=role==='ai'?`<div class="msg-avatar">🤖</div><div class="msg-bubble">${text}</div>`:`<div class="msg-bubble">${text}</div>`;msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
+function addTyping(id){const msgs=document.getElementById('chatMsgs');const div=document.createElement('div');div.className='msg ai';div.id=id;div.innerHTML=`<div class="msg-avatar">🤖</div><div class="msg-bubble" style="padding:0"><div class="ai-typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;msgs.appendChild(div);msgs.scrollTop=msgs.scrollHeight;}
+function removeTyping(id){const el=document.getElementById(id);if(el)el.remove();}
+document.getElementById('chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChatMessage();});
+
+// ══ FACE SCAN ══
+const SCAN={stream:null,facingMode:'user',voiceEnabled:true,annotations:[],synth:window.speechSynthesis||null};
+function initScanTab(){const lo=document.getElementById('scanLockedOverlay');const sc=document.getElementById('scanControls');if(!isPremium()){if(lo)lo.style.display='flex';if(sc){sc.style.opacity='0.3';sc.style.pointerEvents='none';}return;}if(lo)lo.style.display='none';if(sc){sc.style.opacity='1';sc.style.pointerEvents='auto';}startCamera();}
+async function startCamera(){const video=document.getElementById('scanVideo');const btn=document.getElementById('scanShootBtn');const status=document.getElementById('scanStatus');try{if(SCAN.stream)SCAN.stream.getTracks().forEach(t=>t.stop());SCAN.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:SCAN.facingMode,width:{ideal:720},height:{ideal:960}},audio:false});video.srcObject=SCAN.stream;video.onloadedmetadata=()=>{video.play();if(btn)btn.disabled=false;if(status){status.textContent='Camera ready — tap 🔬 to scan';status.className='scan-status';}const frozen=document.getElementById('scanFrozen');if(frozen)frozen.style.display='none';if(video)video.style.display='block';const reticle=document.getElementById('scanReticle');if(reticle)reticle.style.display='block';};}catch{if(status)status.textContent='Camera access denied — allow permissions';if(btn)btn.disabled=true;}}
+window.flipCamera=function(){SCAN.facingMode=SCAN.facingMode==='user'?'environment':'user';startCamera();};
+window.toggleVoice=function(){SCAN.voiceEnabled=!SCAN.voiceEnabled;const btn=document.getElementById('scanVoiceToggle');if(btn)btn.textContent=SCAN.voiceEnabled?'🔊':'🔇';if(!SCAN.voiceEnabled&&SCAN.synth)SCAN.synth.cancel();};
+function speakAll(annotations){if(!SCAN.voiceEnabled||!SCAN.synth||!annotations.length)return;SCAN.synth.cancel();const voices=SCAN.synth.getVoices();const pref=voices.find(v=>v.lang.startsWith('en')&&v.name.toLowerCase().includes('samantha'))||voices.find(v=>v.lang.startsWith('en')&&!v.name.toLowerCase().includes('compact'))||voices[0];const say=text=>{const u=new SpeechSynthesisUtterance(text);u.rate=0.92;u.pitch=1.05;if(pref)u.voice=pref;return u;};SCAN.synth.speak(say('ASCND face scan complete. Here is your personalized analysis.'));annotations.forEach(ann=>SCAN.synth.speak(say(`${ann.zone}. ${ann.tip}`)));SCAN.synth.speak(say('Save this scan to your vault to track progress over time.'));}
+window.takeScan=async function(){if(!isPremium()){openPaywall('premium');return;}const video=document.getElementById('scanVideo');const frozen=document.getElementById('scanFrozen');const btn=document.getElementById('scanShootBtn');const status=document.getElementById('scanStatus');const results=document.getElementById('scanResults');const snapCanvas=document.createElement('canvas');snapCanvas.width=video.videoWidth||640;snapCanvas.height=video.videoHeight||854;const ctx=snapCanvas.getContext('2d');ctx.save();ctx.scale(-1,1);ctx.drawImage(video,-snapCanvas.width,0);ctx.restore();const dataUrl=snapCanvas.toDataURL('image/jpeg',0.85);const b64=dataUrl.split(',')[1];if(frozen)frozen.src=dataUrl,frozen.style.display='block';if(video)video.style.display='none';const reticle=document.getElementById('scanReticle');if(reticle)reticle.style.display='none';if(btn){btn.disabled=true;btn.classList.add('scanning');}if(status){status.textContent='Analyzing your features...';status.className='scan-status active';}if(results)results.classList.remove('show'),results.innerHTML='';const vc=document.getElementById('scanCanvas');const vctx=vc.getContext('2d');vc.width=360;vc.height=480;vctx.clearRect(0,0,vc.width,vc.height);
+  try{const scanPrompt = `You are an elite AI face scanner and looksmaxxing coach. Analyze this face photo with surgical precision.
+
+RULES:
+- Identify exact dermatological and aesthetic conditions — not generic descriptions
+- For each zone, name the specific condition, the exact cause, and the exact fix with ingredient names
+- Be specific: say "periorbital hyperpigmentation" not "dark circles", "masseter hypertrophy" not "round face"
+- x and y coordinates must accurately reflect where on the face this zone actually is
+
+Return ONLY this exact JSON, no markdown:
+{"overallScore":<55-95>,"greeting":"<one specific encouraging sentence about their strongest feature, max 15 words>","annotations":[{"zone":"<specific zone name>","tip":"<(1) exact condition observed, (2) specific fix with ingredient/technique, (3) timeline — all in 2 sentences>","priority":"<High|Medium|Low>","x":<0.0-1.0 horizontal position>,"y":<0.0-1.0 vertical position>}]}
+
+Exactly 6 annotations. Cover: under-eyes, jawline/chin, skin texture, forehead, lips, and one of: brows/nose/cheeks/neck. Estimate x/y based on actual face anatomy positions.`;
+
+    const scanTxt = await callClaude([{
+      role:'user',
+      content:[
+        {type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},
+        {type:'text',text:scanPrompt}
+      ]
+    }], 1200);
+    const result=JSON.parse(scanTxt.replace(/```json|```/g,'').trim());SCAN.annotations=result.annotations;
+    if(status){status.textContent=`Scan complete — Score: ${result.overallScore}/100`;status.className='scan-status done';}
+    if(btn){btn.classList.remove('scanning');btn.disabled=false;btn.textContent='🔄';btn.onclick=resetScan;}
+    drawAnnotations(result.annotations,vc,vctx);renderAnnotationCards(result.annotations,result.greeting);
+    setTimeout(()=>speakAll(result.annotations),800);STATE.score=Math.max(STATE.score,result.overallScore);const gs=document.getElementById('glowScore');if(gs)gs.textContent=STATE.score;gainXP(40,'Face scan complete! +40 XP');
+  }catch{if(status){status.textContent='Demo mode — add API key for real AI analysis';status.className='scan-status done';}if(btn){btn.classList.remove('scanning');btn.disabled=false;}showDemoAnnotations();}
+};
+function drawAnnotations(annotations,canvas,ctx){const W=canvas.offsetWidth||360;const H=canvas.offsetHeight||480;canvas.width=W;canvas.height=H;ctx.clearRect(0,0,W,H);const colors={High:'#DDDDDD',Medium:'#CCCCCC',Low:'#FFB347'};annotations.forEach((ann,i)=>{setTimeout(()=>{const px=ann.x*W;const py=ann.y*H;const color=colors[ann.priority]||'#DDDDDD';const isLeft=px<W*.55;const labelX=isLeft?W*.03:W*.52;const labelW=W*.44;const lineEndX=isLeft?labelX+labelW:labelX;ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.stroke();ctx.beginPath();ctx.moveTo(px,py);ctx.lineTo(lineEndX,py);ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.stroke();ctx.setLineDash([]);const lY=py-18;ctx.fillStyle='#0F0F1Cdd';ctx.beginPath();if(ctx.roundRect)ctx.roundRect(labelX,lY,labelW,36,8);else ctx.rect(labelX,lY,labelW,36);ctx.fill();ctx.strokeStyle=color+'66';ctx.lineWidth=1;ctx.stroke();ctx.fillStyle=color;ctx.font=`bold 11px sans-serif`;ctx.textAlign='left';ctx.fillText(ann.zone,labelX+8,lY+13);const short=ann.tip.length>38?ann.tip.slice(0,38)+'…':ann.tip;ctx.fillStyle='#aaaacc';ctx.font=`10px sans-serif`;ctx.fillText(short,labelX+8,lY+27);},i*500);});}
+function renderAnnotationCards(annotations,greeting){const results=document.getElementById('scanResults');if(!results)return;const colors={High:'#DDDDDD',Medium:'#CCCCCC',Low:'#FFB347'};const bgs={High:'#DDDDDD18',Medium:'#CCCCCC18',Low:'#FFB34718'};let html='';if(greeting)html+=`<div style="background:var(--s2);border:1px solid #DDDDDD22;border-radius:14px;padding:12px 14px;text-align:center;font-size:13px;color:var(--rose);font-style:italic">"${greeting}"</div>`;html+=`<div style="display:flex;gap:8px;justify-content:center"><button class="scan-voice-btn" onclick="replayScan()">🔊 Replay Voice</button><button class="scan-save-btn" onclick="saveScanToVault()">🗄️ Save Scan</button></div>`;annotations.forEach((ann,i)=>{const color=colors[ann.priority]||'#DDDDDD';const bg=bgs[ann.priority]||'#DDDDDD18';html+=`<div class="annotation-item" style="animation-delay:${i*.12}s;border-color:${color}22"><div class="ann-dot" style="background:${color}"></div><div style="flex:1"><div class="ann-zone">${ann.zone}</div><div class="ann-tip">${ann.tip}</div><div class="ann-priority" style="background:${bg};color:${color}">▲ ${ann.priority} Priority</div></div></div>`;});results.innerHTML=html;results.classList.add('show');}
+function showDemoAnnotations(){const demo=[{zone:'Under Eyes',tip:'Dark circles detected. Apply caffeine eye cream nightly and use cold gua sha every morning.',priority:'High',x:0.38,y:0.44},{zone:'Jawline',tip:'Definition can be improved with neck curls and masseter exercises 3x per week.',priority:'High',x:0.72,y:0.78},{zone:'Skin Texture',tip:'Visible pores and mild congestion. Double cleanse nightly, introduce niacinamide serum.',priority:'Medium',x:0.55,y:0.52},{zone:'Forehead',tip:'Clean canvas — maintain with SPF 50 daily to prevent UV-induced texture.',priority:'Low',x:0.5,y:0.18},{zone:'Brows',tip:'Slight asymmetry. Professional shaping will frame your eyes dramatically.',priority:'Medium',x:0.3,y:0.36},{zone:'Lips',tip:'Slightly dehydrated. Apply lip scrub weekly and use a peptide lip balm daily.',priority:'Low',x:0.5,y:0.68}];const vc=document.getElementById('scanCanvas');const vctx=vc.getContext('2d');drawAnnotations(demo,vc,vctx);renderAnnotationCards(demo,"Great bone structure — here's how to maximize what you've got.");SCAN.annotations=demo;setTimeout(()=>speakAll(demo),600);}
+window.replayScan=function(){if(SCAN.annotations.length)speakAll(SCAN.annotations);};
+window.saveScanToVault=function(){const frozen=document.getElementById('scanFrozen');if(!frozen||!frozen.src||frozen.src===window.location.href)return;const summary='Face Scan — '+SCAN.annotations.slice(0,3).map(a=>a.zone+': '+a.tip.slice(0,40)).join(' | ');const added=vaultAdd({img:frozen.src,score:STATE.score,summary,date:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),source:'glowup',tags:['face-scan']});if(added){gainXP(20,'Scan saved to Vault!');const btn=document.querySelector('.scan-save-btn');if(btn){btn.textContent='✓ Saved!';btn.style.opacity='0.6';btn.disabled=true;}}};
+function resetScan(){const frozen=document.getElementById('scanFrozen');const video=document.getElementById('scanVideo');const btn=document.getElementById('scanShootBtn');const results=document.getElementById('scanResults');const vc=document.getElementById('scanCanvas');if(frozen)frozen.style.display='none';if(video)video.style.display='block';const reticle=document.getElementById('scanReticle');if(reticle)reticle.style.display='block';if(vc){const ctx=vc.getContext('2d');ctx.clearRect(0,0,vc.width,vc.height);}if(results){results.classList.remove('show');results.innerHTML='';}if(btn){btn.textContent='🔬';btn.title='Scan face';btn.onclick=takeScan;btn.disabled=false;}if(SCAN.synth)SCAN.synth.cancel();const status=document.getElementById('scanStatus');if(status){status.textContent='Camera ready — tap 🔬 to scan';status.className='scan-status';}}
+function stopCamera(){if(SCAN.stream){SCAN.stream.getTracks().forEach(t=>t.stop());SCAN.stream=null;}if(SCAN.synth)SCAN.synth.cancel();}
+
+// ══ HABITS ══
+function renderHabits(){const hl=document.getElementById('habitList');if(!hl)return;hl.innerHTML=STATE.habits.map((h,i)=>`<div class="habit-item" onclick="toggleHabit(${i})"><div class="h-icon" style="background:${h.bg}">${h.icon}</div><div class="h-info"><div class="h-name">${h.name}</div><div class="h-time">${h.time}</div><div class="h-xp">+${h.xp} XP</div></div><div class="h-check ${h.done?'done':''}">${h.done?'✓':''}</div></div>`).join('');}
+window.toggleHabit=function(i){const h=STATE.habits[i];if(!h.done){h.done=true;gainXP(h.xp,`${h.name} done!`);STATE.score=Math.min(99,STATE.score+2);const gs=document.getElementById('glowScore');if(gs)gs.textContent=STATE.score;}else h.done=false;renderHabits();};
+function updateFreezeUI(){const p=premiumGet();const btn=document.getElementById('freezeBtn');const sub=document.getElementById('freezeSub');if(!btn)return;if(!isPremium()){btn.textContent='Premium Only';btn.disabled=true;if(sub)sub.textContent='Upgrade to protect streaks';return;}const f=p.freezes||0;btn.disabled=f<=0;btn.textContent=f>0?`Use Freeze (${f} left)`:'No Freezes Left';if(sub)sub.textContent=f>0?`${f} freeze${f===1?'':'s'} remaining this month`:'Resets next month';}
+window.useFreeze=function(){if(!isPremium()){openPaywall('freeze');return;}const p=premiumGet();if(!p||p.freezes<=0){showGlobalToast('No freezes left this month.',false);return;}p.freezes--;lss(KEYS.premium,p);updateFreezeUI();showGlobalToast('🧊 Streak frozen! You\'re safe.',true);};
+
+// ══ GRAPH ══
+function renderGraph(){const container=document.getElementById('graphContainer');if(!container)return;if(!isPremium()){container.innerHTML=`<div class="graph-locked"><div style="font-size:32px;margin-bottom:8px">📈</div><div style="font-family:'Clash Display',sans-serif;font-size:15px;font-weight:700;margin-bottom:4px;color:#CCCCCC">Progress Graph</div><div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6">Visualize your Glow-Up Score over time.</div><button class="limit-upgrade-btn" onclick="openPaywall('premium')">👑 Unlock Graph</button></div>`;return;}const vault=vaultLoad();const points=[...vault.slice().reverse().map(e=>({score:e.score||STATE.score,label:e.date})),{score:STATE.score,label:'Now'}];if(points.length<2){container.innerHTML=`<div class="graph-wrap"><div style="text-align:center;padding:20px;color:var(--muted);font-size:12px">Add more data points over time!</div></div>`;return;}const W=320,H=100,PAD=20;const scores=points.map(p=>p.score);const minS=Math.max(0,Math.min(...scores)-10),maxS=Math.min(100,Math.max(...scores)+10);const xStep=(W-PAD*2)/(points.length-1);const yScale=(H-PAD)/(maxS-minS);const pts=points.map((p,i)=>({x:PAD+i*xStep,y:H-PAD-(p.score-minS)*yScale}));const pathD='M'+pts.map(p=>`${p.x},${p.y}`).join(' L');const areaD=pathD+` L${pts[pts.length-1].x},${H} L${pts[0].x},${H} Z`;container.innerHTML=`<div class="graph-wrap"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><span style="font-family:'Clash Display',sans-serif;font-size:13px;font-weight:600">Score History</span><span style="font-size:11px;color:#CCCCCC;font-weight:700">NOW: ${STATE.score}</span></div><svg viewBox="0 0 ${W} ${H+10}" style="width:100%;overflow:visible"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DDDDDD" stop-opacity="0.3"/><stop offset="100%" stop-color="#DDDDDD" stop-opacity="0"/></linearGradient><linearGradient id="lg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#DDDDDD"/><stop offset="100%" stop-color="#BBBBBB"/></linearGradient></defs><path d="${areaD}" fill="url(#gg)"/><path d="${pathD}" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="4" fill="#DDDDDD" stroke="var(--s2)" stroke-width="2"/>`).join('')}${pts.map((p,i)=>`<text x="${p.x}" y="${H+9}" text-anchor="middle" font-size="8" fill="#6B6A8A">${points[i].label.replace(/,?\s?\d{4}/,'')}</text>`).join('')}</svg></div>`;}
+
+// ══ WEEKLY REPORT ══
+function renderWeeklyReport(){const container=document.getElementById('weeklyReport');if(!container)return;const done=STATE.habits.filter(h=>h.done).length;const total=STATE.habits.length;const pct=Math.round(done/total*100);const days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];const today=new Date().getDay();container.innerHTML=`<div class="report-card"><div class="report-week">WEEKLY REPORT · WEEK ${Math.ceil((new Date().getDate())/7)}</div><div class="report-title">Your Progress This Week</div><div class="report-stats"><div class="report-stat"><div class="report-stat-val">${STATE.score}</div><div class="report-stat-lbl">Glow Score</div></div><div class="report-stat"><div class="report-stat-val">${STATE.streak}</div><div class="report-stat-lbl">Day Streak</div></div><div class="report-stat"><div class="report-stat-val">${STATE.xp}</div><div class="report-stat-lbl">Total XP</div></div></div><div class="report-insight">Today you completed ${done}/${total} habits (${pct}%). ${pct>=80?'🔥 Crushing it — your consistency is building real results!':pct>=50?'💪 Good progress — one more habit and you\'re over 50%!':'✨ Every habit counts — try to complete at least 3 today for a score boost.'}</div></div>`;}
+
+// ══ PDF EXPORT ══
+window.exportPDF=function(){
+  const ob=ls(KEYS.onboard)||{};const skinLabel={'oily':'Oily skin','dry':'Dry skin','combo':'Combination skin','normal':'Normal skin'}[ob.skin||'normal']||'Normal skin';const goalLabel={'glow':'Skin Glow-Up','jawline':'Jawline & Structure','hair':'Hair & Grooming','overall':'Overall Looksmaxxing'}[ob.goal||'overall']||'Overall Looksmaxxing';
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>ASCND Routine</title><style>body{font-family:Arial,sans-serif;max-width:600px;margin:40px auto;color:#111;line-height:1.6}h1{color:#DDDDDD}h2{color:#BBBBBB;border-bottom:2px solid #eee;padding-bottom:8px}table{width:100%;border-collapse:collapse;margin-bottom:20px}td,th{padding:8px 12px;border:1px solid #ddd;text-align:left}th{background:#f5f5f5}.score-box{background:linear-gradient(135deg,#DDDDDD22,#BBBBBB22);border:2px solid #DDDDDD44;border-radius:12px;padding:20px;text-align:center;margin-bottom:24px}.big-score{font-size:64px;font-weight:700;color:#DDDDDD;line-height:1}.footer{margin-top:40px;padding-top:20px;border-top:1px solid #eee;font-size:12px;color:#888;text-align:center}</style></head><body><h1>ASCND — Your Personalized Glow-Up Routine</h1><div class="score-box"><div class="big-score">${STATE.score}</div><div style="font-size:14px;color:#666;margin-top:4px">Current Glow-Up Score™</div></div><h2>Your Profile</h2><table><tr><th>Goal</th><td>${goalLabel}</td></tr><tr><th>Skin Type</th><td>${skinLabel}</td></tr><tr><th>Current Level</th><td>${getLevel(STATE.xp).name}</td></tr><tr><th>Streak</th><td>🔥 ${STATE.streak} days</td></tr><tr><th>Total XP</th><td>⚡ ${STATE.xp}</td></tr></table><h2>Daily Habits</h2><table><tr><th>Habit</th><th>Frequency</th><th>XP Value</th></tr>${STATE.habits.map(h=>`<tr><td>${h.icon} ${h.name}</td><td>${h.time}</td><td>+${h.xp} XP</td></tr>`).join('')}</table><h2>Score Breakdown</h2><table><tr><th>Category</th><th>Score</th></tr><tr><td>Skincare</td><td>80/100</td></tr><tr><td>Fitness</td><td>65/100</td></tr><tr><td>Hair</td><td>70/100</td></tr><tr><td>Style</td><td>60/100</td></tr><tr><td>Sleep</td><td>75/100</td></tr></table><h2>Top Tips</h2><ul>${tips.slice(0,5).map(t=>`<li><strong>${t.title}</strong> — ${t.desc}</li>`).join('')}</ul><div class="footer">Generated by ASCND · Your AI Looksmaxxing Coach · ascnd.app<br>Generated on ${new Date().toLocaleDateString()}</div></body></html>`;
+  const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='ASCND_Routine.html';a.click();URL.revokeObjectURL(url);showGlobalToast('📄 Routine exported! Open in browser to print as PDF.',false);
+};
+
+// ══ LEADERBOARD ══
+const LB_DATA=[{name:'SkinGodXX',score:94,streak:28,avatar:'💎',me:false},{name:'GlowMaxx',score:91,streak:21,avatar:'🌟',me:false},{name:'JawlineKing',score:88,streak:19,avatar:'💪',me:false},{name:'You',score:STATE.score,streak:STATE.streak,avatar:'🚀',me:true},{name:'SkincareQueen',score:82,streak:14,avatar:'🧴',me:false},{name:'AscndUser#7',score:79,streak:11,avatar:'⚡',me:false},{name:'LooksMaxxer',score:76,streak:9,avatar:'🔥',me:false},{name:'RisingTide',score:71,streak:7,avatar:'🌱',me:false}];
+let lbMode='weekly';
+window.switchLB=function(mode,el){lbMode=mode;document.querySelectorAll('.lb-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');renderLeaderboard();};
+function renderLeaderboard(){const list=document.getElementById('leaderboardList');if(!list)return;const data=[...LB_DATA].sort((a,b)=>b.score-a.score);let myRank=data.findIndex(e=>e.me)+1;const mr=document.getElementById('myRank');if(mr)mr.textContent=`#${myRank}`;list.innerHTML=data.map((e,i)=>{const rankClass=i===0?'top1':i===1?'top2':i===2?'top3':'';const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';return `<div class="lb-entry ${e.me?'me':''}"><div class="lb-rank ${rankClass}">${medal||i+1}</div><div class="lb-avatar">${e.avatar}</div><div class="lb-info"><div class="lb-name">${e.name}${e.me?' (You)':''}</div><div class="lb-streak">🔥 ${e.streak}-day streak</div></div><div class="lb-score">${e.score}</div></div>`;}).join('');}
+
+// ══ ACHIEVEMENTS ══
+function renderAchievements(id){const el=document.getElementById(id);if(!el)return;el.innerHTML=STATE.achievements.map(a=>`<div class="ach-card ${a.unlocked?'unlocked':a.premiumOnly&&!isPremium()?'locked':'locked'}" ${a.premiumOnly&&!isPremium()?'onclick="openPaywall(\'levels\')" style="cursor:pointer"':''}><div class="ach-icon">${a.icon}</div><div class="ach-name">${a.name}${a.premiumOnly?` <span class="premium-tag">PRO</span>`:''}</div><div class="ach-desc">${a.desc}</div></div>`).join('');}
+
+// ══ SHARE ══
+window.copyShareCard=function(){const lv=getLevel(STATE.xp);const txt=`✨ ASCND Glow-Up Stats ✨\n\nScore: ${STATE.score}/100\nLevel ${lv.level}: ${lv.name}\n🔥 ${STATE.streak}-day streak\n⚡ ${STATE.xp} XP\n\nStart your glow-up → ascnd.app`;navigator.clipboard?.writeText(txt).then(()=>{const m=document.getElementById('copiedMsg');if(m){m.classList.add('show');setTimeout(()=>m.classList.remove('show'),2000);}});};
+window.downloadCard=function(){const m=document.getElementById('copiedMsg');if(m){m.style.color='var(--violet2)';m.textContent='📸 Screenshot to share!';m.classList.add('show');setTimeout(()=>{m.classList.remove('show');setTimeout(()=>{m.style.color='var(--green)';m.textContent='✓ Copied to clipboard!';},300);},3000);}};
+window.shareToWhatsApp=function(){const lv=getLevel(STATE.xp);const txt=`✨ My ASCND Glow-Up Stats ✨\n\nScore: ${STATE.score}/100 | Level ${lv.level}: ${lv.name}\n🔥 ${STATE.streak}-day streak | ⚡ ${STATE.xp} XP\n\nGet your free score → ascnd.app`;window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`,'_blank');};
+window.shareToTikTok=function(){showGlobalToast('📱 Screenshot the TikTok card below to share!',false);};
+window.shareToIG=function(){const lv=getLevel(STATE.xp);const txt=`✨ ASCND Score: ${STATE.score}/100\nLevel ${lv.level}: ${lv.name} | 🔥 ${STATE.streak} days\nascnd.app`;navigator.clipboard?.writeText(txt).then(()=>showGlobalToast('✓ Caption copied — paste in Instagram!',false));};
+
+// ══ NOTIFICATIONS ══
+window.requestNotificationPermission=async function(){const el=document.getElementById('notifPermStatus');if(!('Notification' in window)){if(el)el.textContent='Not supported in this browser';return;}if(Notification.permission==='granted'){if(el)el.textContent='Already enabled ✓';scheduleNotifications();return;}const perm=await Notification.requestPermission();if(perm==='granted'){if(el)el.textContent='Enabled ✓';scheduleNotifications();showGlobalToast('🔔 Push notifications enabled!',true);}else{if(el)el.textContent='Permission denied';}};
+function scheduleNotifications(){if(Notification.permission!=='granted')return;const settings=ls(KEYS.settings)||{};if(settings.notifEnabled!==false){setTimeout(()=>{new Notification('ASCND — Daily Reminder 🔥',{body:`You've got ${STATE.habits.filter(h=>!h.done).length} habits left today. Keep your ${STATE.streak}-day streak alive!`,icon:'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">✨</text></svg>'});},3000);}}
+window.toggleNotif=function(btn){btn.classList.toggle('on');btn.classList.toggle('off');const knob=btn.querySelector('.toggle-knob');if(knob){knob.style.left=btn.classList.contains('on')?'21px':'3px';}};
+
+// ══ SETTINGS ══
+function loadProfile(){const p=ls(KEYS.profile)||{};const ni=document.getElementById('profileName');if(ni&&p.name)ni.value=p.name;const ob=ls(KEYS.onboard)||{};const ps=document.getElementById('profileSkinType');if(ps&&ob.skin)ps.textContent=`${ob.skin} skin · ${ob.goal||'overall'} focus`;const rc=document.getElementById('referralCode');if(rc){const code='ASCND-'+(p.name||'USER').slice(0,3).toUpperCase()+(Math.floor(Math.random()*900)+100);rc.textContent=code;rc.dataset.code=code;}}
+window.saveProfile=function(){const ni=document.getElementById('profileName');if(ni){const p=ls(KEYS.profile)||{};p.name=ni.value;lss(KEYS.profile,p);showGlobalToast('✓ Profile saved!',false);}};
+window.copyReferral=function(){const rc=document.getElementById('referralCode');const code=rc?.textContent||'ASCND-XXX';const txt=`Join me on ASCND — the AI looksmaxxing app! Use my code ${code} and we both get a free week: ascnd.app`;navigator.clipboard?.writeText(txt).then(()=>showGlobalToast('✓ Referral link copied!',true));};
+window.shareReferralWhatsApp=function(){const rc=document.getElementById('referralCode');const code=rc?.textContent||'ASCND-XXX';window.open(`https://wa.me/?text=${encodeURIComponent(`Try ASCND — the AI glow-up app! Use code ${code} for a free week: ascnd.app`)}`,'_blank');};
+window.shareReferralTikTok=function(){showGlobalToast('📱 Screenshot your referral code to share on TikTok!',false);};
+window.shareReferralIG=function(){const rc=document.getElementById('referralCode');const code=rc?.textContent||'ASCND-XXX';navigator.clipboard?.writeText(`🚀 Use my ASCND code: ${code} for a free week → ascnd.app`).then(()=>showGlobalToast('✓ Caption copied for Instagram!',false));};
+window.clearVault=function(){if(confirm('Clear all vault photos? This cannot be undone.')){localStorage.removeItem(KEYS.vault);renderVault();showGlobalToast('🗑 Vault cleared.',false);}};
+window.resetApp=function(){if(confirm('Reset ALL app data? This cannot be undone. You will restart from scratch.')){Object.values(KEYS).forEach(k=>localStorage.removeItem(k));location.reload();}};
+
+// ══ TABS ══
+function switchTab(tab){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.remove('active'));const screen=document.getElementById('tab-'+tab);if(screen)screen.classList.add('active');document.querySelectorAll(`[data-tab="${tab}"]`).forEach(b=>b.classList.add('active'));if(tab==='routine'){renderHabits();renderAchievements('achGrid');renderGraph();updateFreezeUI();renderWeeklyReport();}if(tab==='share'){renderAchievements('shareAchGrid');}if(tab==='progress'){renderProgress();if(document.getElementById('compareSection').style.display!=='none')renderBASlider();}if(tab==='vault')renderVault();if(tab==='scan'){initScanTab();}else{stopCamera();}if(tab==='leaderboard')renderLeaderboard();if(tab==='settings'){loadProfile();updatePremiumUI();}}
+document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+window.switchTab=switchTab;
+
+// ══ INIT ══
+const obData=ls(KEYS.onboard);
+if(obData&&obData.done){showApp();}else{document.getElementById('onboardOverlay').classList.remove('hidden');}
+// Auto-open paywall after 5 seconds if not premium
+setTimeout(()=>{
+  const p=premiumGet();
+  if(p.status==='free'||p.status==='expired'){
+    openPaywall('welcome');
+  }
+},5000);
+// Check notif permission status on load
+if('Notification' in window){const el=document.getElementById('notifPermStatus');if(el)el.textContent=Notification.permission==='granted'?'Enabled ✓':Notification.permission==='denied'?'Blocked in browser settings':'Tap to enable';}
+</script>
+</body>
+</html>
